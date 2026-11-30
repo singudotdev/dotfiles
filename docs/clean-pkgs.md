@@ -1,10 +1,10 @@
-[← Back to README](../README.md)
+[← Docs](./README.md) · [README](../README.md)
 
 # `scripts/clean-pkgs.sh`
 
 Reclaims disk space after an upgrade by clearing the pacman/Flatpak caches and removing orphaned packages.
 
-Symlinked to `~/.local/bin/clean-pkgs` by [`init.sh`](./init.md). [`supgrade`](./fish-functions.md#supgrade) runs it at the end of every upgrade.
+[`supgrade`](./fish-functions.md#supgrade) runs it at the end of every upgrade.
 
 ## Usage
 

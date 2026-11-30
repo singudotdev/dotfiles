@@ -1,4 +1,4 @@
-[← Back to README](../README.md)
+[← Docs](./README.md) · [README](../README.md)
 
 # `scripts/mount-disk.sh`
 

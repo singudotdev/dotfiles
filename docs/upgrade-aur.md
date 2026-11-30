@@ -1,10 +1,10 @@
-[← Back to README](../README.md)
+[← Docs](./README.md) · [README](../README.md)
 
 # `scripts/upgrade-aur.sh`
 
 Updates AUR packages. They're built with plain `makepkg` instead of an AUR helper, so nothing else updates them.
 
-Symlinked to `~/.local/bin/upgrade-aur` by [`init.sh`](./init.md). [`supgrade`](./fish-functions.md#supgrade) runs it as part of every upgrade. Requires `jq`.
+[`supgrade`](./fish-functions.md#supgrade) runs it as part of every upgrade. Requires `jq`.
 
 ## Usage
 

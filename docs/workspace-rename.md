@@ -1,10 +1,10 @@
-[← Back to README](../README.md)
+[← Docs](./README.md) · [README](../README.md)
 
 # `scripts/workspace-rename.sh`
 
 Prompts for a new name for the focused niri workspace via a [fuzzel](https://codeberg.org/dnkl/fuzzel) dmenu.
 
-Bound to `Ctrl+Shift+R` in [`niri/local/binds.kdl`](../niri/local/binds.kdl), symlinked to `~/.local/bin/workspace-rename` by [`init.sh`](./init.md).
+Bound to `Ctrl+Shift+R` in [`niri/local/binds.kdl`](../niri/local/binds.kdl).
 
 ## How it works
 

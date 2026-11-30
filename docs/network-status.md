@@ -1,10 +1,8 @@
-[← Back to README](../README.md)
+[← Docs](./README.md) · [README](../README.md)
 
 # `scripts/network-status.sh`
 
 Emits WiFi radio/connection state plus the active connection's network details as the JSON line Waybar's [`custom` module](https://github.com/Alexays/Waybar/wiki/Module:-Custom) type expects. Wired up as `custom/network` in [`waybar/config.jsonc`](../waybar/config.jsonc), polled every 5 seconds.
-
-Symlinked to `~/.local/bin/network-status` by [`init.sh`](./init.md).
 
 ## How it works
 
@@ -20,7 +18,7 @@ Symlinked to `~/.local/bin/network-status` by [`init.sh`](./init.md).
 
 ## Clicking the module
 
-`on-click` opens `nm-connection-editor` (manual profile editing); `on-click-right` opens `nmtui` in a floating Alacritty popup for WiFi scan/connect/forget ([why not `nm-applet`'s menu](./waybar-tray.md#why-customnetwork-cant-open-nm-applets-menu)); `on-click-middle` toggles the WiFi radio on/off (`nmcli radio wifi`).
+`on-click` opens `nm-connection-editor` (manual profile editing); `on-click-right` opens `nmtui` in a floating Alacritty popup for WiFi scan/connect/forget ([why not `nm-applet`'s menu](./waybar.md#why-customnetwork-cant-open-nm-applets-menu)); `on-click-middle` toggles the WiFi radio on/off (`nmcli radio wifi`).
 
 ## Caveats
 

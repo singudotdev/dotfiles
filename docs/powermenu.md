@@ -1,10 +1,10 @@
-[← Back to README](../README.md)
+[← Docs](./README.md) · [README](../README.md)
 
 # `scripts/powermenu.sh`
 
 Power menu via [fuzzel](https://codeberg.org/dnkl/fuzzel): Lock / Logout / Suspend / Reboot / Shutdown.
 
-Bound to `Super+X` in [`niri/local/binds.kdl`](../niri/local/binds.kdl), symlinked to `~/.local/bin/powermenu` by [`init.sh`](./init.md).
+Bound to `Mod+X` in [`niri/local/binds.kdl`](../niri/local/binds.kdl).
 
 ## How it works
 

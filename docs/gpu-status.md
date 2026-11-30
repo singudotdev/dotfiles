@@ -1,10 +1,8 @@
-[← Back to README](../README.md)
+[← Docs](./README.md) · [README](../README.md)
 
 # `scripts/gpu-status.sh`
 
 Emits NVIDIA GPU usage %, VRAM usage, and temperature as the JSON line Waybar's [`custom` module](https://github.com/Alexays/Waybar/wiki/Module:-Custom) type expects. Wired up as `custom/gpu` in [`waybar/config.jsonc`](../waybar/config.jsonc), polled every 3 seconds.
-
-Symlinked to `~/.local/bin/gpu-status` by [`init.sh`](./init.md).
 
 ## How it works
 

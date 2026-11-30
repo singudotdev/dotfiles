@@ -27,7 +27,7 @@ binds {
         spawn "sh" "-c" "zeditor";
     }
 
-    Super+X hotkey-overlay-title="Power Menu: Toggle" { spawn "powermenu"; }
+    Mod+X hotkey-overlay-title="Power Menu: Toggle" { spawn "powermenu"; }
 
     Mod+Y hotkey-overlay-title="Browse Wallpapers" {
         spawn "wallpaper" "pick";

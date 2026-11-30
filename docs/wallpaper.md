@@ -1,10 +1,10 @@
-[← Back to README](../README.md)
+[← Docs](./README.md) · [README](../README.md)
 
 # `scripts/wallpaper.sh`
 
-Wallpaper daemon ([`swaybg`](https://github.com/swaywm/swaybg)) and picker ([`zenity`](https://gitlab.gnome.org/GNOME/zenity) with thumbnail previews) for niri. Applying an image also regenerates the [matugen](https://github.com/InioX/matugen) color scheme used by every tool listed in [`matugen/config.toml`](../matugen/config.toml)'s `[templates.*]` entries.
+Wallpaper daemon ([`swaybg`](https://github.com/swaywm/swaybg)) and picker ([`zenity`](https://gitlab.gnome.org/GNOME/zenity) with thumbnail previews) for niri. Applying an image also regenerates the desktop's color scheme with matugen — see [Theming](./theming.md).
 
-Bound to `Mod+Y` (picker) in [`niri/local/binds.kdl`](../niri/local/binds.kdl), spawned with no arguments at startup by [`niri/local/autostart.kdl`](../niri/local/autostart.kdl), symlinked to `~/.local/bin/wallpaper` by [`init.sh`](./init.md).
+Bound to `Mod+Y` (picker) in [`niri/local/binds.kdl`](../niri/local/binds.kdl), spawned with no arguments at startup by [`niri/local/autostart.kdl`](../niri/local/autostart.kdl).
 
 ## Usage
 
@@ -26,7 +26,3 @@ wallpaper pick    # choose a new wallpaper via a zenity file picker
   - starts `swaybg -c 131316` (a solid dark fallback color) if there's no valid path yet — e.g. first boot, before any wallpaper has ever been picked.
 
 `matugen`'s regeneration failing (`|| true`) doesn't block the wallpaper itself from being applied.
-
-## GTK apps
-
-GTK only reads `gtk.css` once at startup. The `[templates.gtk4]` entry in `matugen/config.toml` carries a `post_hook` that restarts `waybar`, `swaync` (via `systemctl --user`), `nautilus`, and `protonvpn-app` after every regeneration so they pick up the new accent color. `protonvpn-app` also needs it for a separate reason: it doesn't reliably re-register its tray icon after `waybar` restarts. It's restarted with `--start-minimized` (ProtonVPN's own flag for staying tray-only) so this doesn't pop its window open on every wallpaper change.

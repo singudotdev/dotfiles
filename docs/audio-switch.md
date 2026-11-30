@@ -1,10 +1,8 @@
-[← Back to README](../README.md)
+[← Docs](./README.md) · [README](../README.md)
 
 # `scripts/audio-switch.sh`
 
 Fuzzel picker that switches the default PulseAudio/PipeWire output sink and moves active streams onto it. Wired up as the middle-click action on waybar's `pulseaudio` module in [`waybar/config.jsonc`](../waybar/config.jsonc).
-
-Symlinked to `~/.local/bin/audio-switch` by [`init.sh`](./init.md).
 
 ## How it works
 

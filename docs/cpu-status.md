@@ -1,10 +1,8 @@
-[← Back to README](../README.md)
+[← Docs](./README.md) · [README](../README.md)
 
 # `scripts/cpu-status.sh`
 
 Emits CPU usage % and package temperature as the JSON line Waybar's [`custom` module](https://github.com/Alexays/Waybar/wiki/Module:-Custom) type expects. Wired up as `custom/cpu` in [`waybar/config.jsonc`](../waybar/config.jsonc), polled every 3 seconds.
-
-Symlinked to `~/.local/bin/cpu-status` by [`init.sh`](./init.md).
 
 ## How it works
 

@@ -1,4 +1,4 @@
-[← Back to README](../README.md)
+[← Docs](./README.md) · [README](../README.md)
 
 # `init.sh`
 
@@ -42,7 +42,7 @@ cd dotfiles
 7. **Install AUR packages** — clones each package in `AUR_PACKAGES` from the AUR and builds/installs it with `makepkg -si`. No AUR helper is used or required:
     - `brave-origin-bin` — de-Googled Brave build
 
-8. **Symlink configuration files** — links each entry in `DOTFILE_LINKS` into `$HOME` (see [table](#what-gets-symlinked)). An existing target is renamed to `<target>.bak.<timestamp>`, not deleted. Also seeds `~/.local/state/wallpaper` with the repo's wallpaper so [`wallpaper`](./wallpaper.md) has an image to apply on first boot.
+8. **Symlink configuration files** — links each entry in `DOTFILE_LINKS` into `$HOME`: config directories into `~/.config`, desktop scripts into `~/.local/bin` (without `.sh`), images into `~/Pictures`. The array itself is the list. An existing target is renamed to `<target>.bak.<timestamp>`, not deleted. Also seeds `~/.local/state/wallpaper` with the repo's wallpaper so [`wallpaper`](./wallpaper.md) has an image to apply on first boot.
 
 9. **Disable GNOME Keyring's systemd socket** — masks `gnome-keyring-daemon.socket`. `ly`'s PAM config (`pam_gnome_keyring auto_start`) already starts and unlocks the daemon at login; the socket starts a second instance that crashes the first and leaves a locked, password-prompting one behind.
 
@@ -73,41 +73,3 @@ Package installation, rustup and the sudoers setup abort the script on failure. 
 ## After the reboot
 
 If the root filesystem is **btrfs**, run [`./scripts/btrfs-optimize.sh`](./btrfs-optimize.md) once (`init.sh` prints a reminder). On XFS there's nothing to do; `supgrade` just skips snapshots.
-
-## What gets symlinked
-
-| Source | Target |
-| --- | --- |
-| `bottom/bottom.toml` | `~/.config/bottom/bottom.toml` |
-| `fish/` | `~/.config/fish` |
-| `alacritty/` | `~/.config/alacritty` |
-| `niri/` | `~/.config/niri` |
-| `waybar/` | `~/.config/waybar` |
-| `fuzzel/` | `~/.config/fuzzel` |
-| `swaync/` | `~/.config/swaync` |
-| `swayosd/` | `~/.config/swayosd` |
-| `gtklock/` | `~/.config/gtklock` |
-| `gtk-3.0/settings.ini` | `~/.config/gtk-3.0/settings.ini` |
-| `gtk-3.0/gtk.css` | `~/.config/gtk-3.0/gtk.css` |
-| `gtk-4.0/settings.ini` | `~/.config/gtk-4.0/settings.ini` |
-| `gtk-4.0/gtk.css` | `~/.config/gtk-4.0/gtk.css` |
-| `matugen/` | `~/.config/matugen` |
-| `zed/` | `~/.config/zed` |
-| `starship/starship.toml` | `~/.config/starship.toml` |
-| `fetch/` | `~/.config/fetch` |
-| `autostart/` | `~/.config/autostart` |
-| `assets/taskbar-icon.png` | `~/Pictures/logos/taskbar-icon.png` |
-| `assets/taskbar-icon-grey.png` | `~/Pictures/logos/taskbar-icon-grey.png` |
-| `assets/wallpaper.jpg` | `~/Pictures/wallpaper.jpg` |
-| `scripts/upgrade-aur.sh` | `~/.local/bin/upgrade-aur` |
-| `scripts/clean-pkgs.sh` | `~/.local/bin/clean-pkgs` |
-| `scripts/powermenu.sh` | `~/.local/bin/powermenu` |
-| `scripts/clipboard-picker.sh` | `~/.local/bin/clipboard-picker` |
-| `scripts/workspace-rename.sh` | `~/.local/bin/workspace-rename` |
-| `scripts/wallpaper.sh` | `~/.local/bin/wallpaper` |
-| `scripts/gpu-status.sh` | `~/.local/bin/gpu-status` |
-| `scripts/cpu-status.sh` | `~/.local/bin/cpu-status` |
-| `scripts/element-desktop.sh` | `~/.local/bin/element-desktop` |
-| `scripts/audio-switch.sh` | `~/.local/bin/audio-switch` |
-| `scripts/bluetooth-status.sh` | `~/.local/bin/bluetooth-status` |
-| `scripts/network-status.sh` | `~/.local/bin/network-status` |

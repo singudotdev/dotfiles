@@ -19,15 +19,16 @@ Personal dotfiles for an Arch Linux desktop running [niri](https://github.com/Ya
 
 | Directory | Description |
 | --- | --- |
-| [`niri`](./niri) | Config for the [niri](https://github.com/YaLTeR/niri) scrollable-tiling Wayland compositor (`local/` holds the split-out fragments included from `config.kdl`) |
-| [`waybar`](./waybar) | Config for [Waybar](https://github.com/Alexays/Waybar), the top bar — see [docs/waybar-tray.md](./docs/waybar-tray.md) for the custom bluetooth/network modules replacing `blueman-applet`/`nm-applet`'s tray icons |
-| [`autostart`](./autostart) | XDG autostart overrides (`~/.config/autostart`) — currently just `Hidden=true` for `blueman-applet`/`nm-applet`, see [docs/waybar-tray.md](./docs/waybar-tray.md) |
+| [`niri`](./niri) | Config for the [niri](https://github.com/YaLTeR/niri) scrollable-tiling Wayland compositor (`local/` holds the split-out fragments included from `config.kdl`) — binds in [docs/keybindings.md](./docs/keybindings.md) |
+| [`waybar`](./waybar) | Config for [Waybar](https://github.com/Alexays/Waybar), the top bar — see [docs/waybar.md](./docs/waybar.md) |
+| [`autostart`](./autostart) | XDG autostart overrides (`~/.config/autostart`) that hide `blueman-applet`/`nm-applet` — see [docs/waybar.md](./docs/waybar.md#tray-applets) |
+| [`cliphist`](./cliphist) | [cliphist](https://github.com/sentriz/cliphist) config: clipboard history limits — see [docs/clipboard.md](./docs/clipboard.md) |
 | [`assets`](./assets) | Personal images symlinked by `init.sh`: waybar's taskbar logo (color + grey variants) and the default wallpaper, so a fresh install has them without the originals already being on disk |
 | [`fuzzel`](./fuzzel) | Config for [fuzzel](https://codeberg.org/dnkl/fuzzel), the app launcher and dmenu prompts (power menu, workspace rename, clipboard picker) |
 | [`swaync`](./swaync) | Config for [SwayNotificationCenter](https://github.com/ErikReider/SwayNotificationCenter), notifications + history panel |
 | [`gtklock`](./gtklock) | Config for [gtklock](https://github.com/jovanlanik/gtklock), the lock screen |
 | [`swayosd`](./swayosd) | Config for [SwayOSD](https://github.com/ErikReider/SwayOSD), the volume/brightness/mic on-screen display |
-| [`matugen`](./matugen) | [matugen](https://github.com/InioX/matugen) config and templates — generates the color scheme for every tool listed here plus fish/GTK/Alacritty/Zed/Starship from the current wallpaper (Zed's syntax highlighting is the one exception: a fixed Monokai-style palette, kept readable independent of the wallpaper) |
+| [`matugen`](./matugen) | [matugen](https://github.com/InioX/matugen) config and templates that generate every tool's colors from the wallpaper — see [docs/theming.md](./docs/theming.md) |
 | [`gtk-3.0`](./gtk-3.0), [`gtk-4.0`](./gtk-4.0) | `settings.ini` for GTK's icon theme ([Tela circle Dracula](https://github.com/vinceliuice/Tela-circle-icon-theme)) and dark preference; `gtk.css` overrides the default Adwaita blue accent/selection color with matugen's primary color |
 | [`bottom`](./bottom) | Config for [bottom](https://github.com/ClementTsang/bottom), a terminal system monitor |
 | [`fetch`](./fetch) | Config for the system info fetch tool ([fastfetch](https://github.com/fastfetch-cli/fastfetch)) |
@@ -35,6 +36,7 @@ Personal dotfiles for an Arch Linux desktop running [niri](https://github.com/Ya
 | [`alacritty`](./alacritty) | Config for the [Alacritty](https://alacritty.org/) terminal emulator |
 | [`starship`](./starship) | Config for the [Starship](https://starship.rs/) shell prompt |
 | [`zed`](./zed) | Config for the [Zed](https://zed.dev/) editor |
+| [`scripts`](./scripts) | Desktop helpers (waybar modules, pickers, menus) and maintenance scripts — each one documented in [docs](./docs/README.md) |
 
 ## Quick start
 
@@ -48,29 +50,9 @@ cd dotfiles
 > [!WARNING]
 > `init.sh` is for a **fresh** install right after `archinstall`: it installs packages, writes sudoers files, replaces configs and reboots. Read [docs/init.md](./docs/init.md) first, including the btrfs follow-up step.
 
-## Scripts
+## Docs
 
-| Script | Description | Docs |
-| --- | --- | --- |
-| `init.sh` | One-time bootstrap: installs packages and symlinks configs into place | [docs/init.md](./docs/init.md) |
-| `scripts/mount-disk.sh` | Interactive helper to add a storage device to `/etc/fstab` and symlink its folders into `$HOME` | [docs/mount-disk.md](./docs/mount-disk.md) |
-| `scripts/btrfs-optimize.sh` | Tunes an existing btrfs root (compression, scheduler, scrub, snapper, Steam subvolume, GRUB boot-menu snapshots) | [docs/btrfs-optimize.md](./docs/btrfs-optimize.md) |
-| `scripts/upgrade-aur.sh` | On-demand checker/rebuilder for AUR packages installed outside an AUR helper | [docs/upgrade-aur.md](./docs/upgrade-aur.md) |
-| `scripts/clean-pkgs.sh` | Clears the pacman/Flatpak caches and removes orphaned packages | [docs/clean-pkgs.md](./docs/clean-pkgs.md) |
-| `scripts/wallpaper.sh` | Wallpaper daemon (`swaybg`) + picker (`zenity`, `Mod+Y`); applying an image also regenerates matugen's color scheme | [docs/wallpaper.md](./docs/wallpaper.md) |
-| `scripts/powermenu.sh` | Power menu (`Super+X`) via fuzzel — lock/logout/suspend/reboot/shutdown | [docs/powermenu.md](./docs/powermenu.md) |
-| `scripts/clipboard-picker.sh` | Clipboard history picker (`Mod+V`): `cliphist` + fuzzel dmenu | [docs/clipboard-picker.md](./docs/clipboard-picker.md) |
-| `scripts/workspace-rename.sh` | Prompt to rename the focused niri workspace (`Ctrl+Shift+R`) | [docs/workspace-rename.md](./docs/workspace-rename.md) |
-| `scripts/cpu-status.sh` | CPU usage+temperature waybar module (`/proc/stat` + hwmon); click opens `btm` in a floating popup | [docs/cpu-status.md](./docs/cpu-status.md) |
-| `scripts/gpu-status.sh` | NVIDIA GPU usage+VRAM+temperature waybar module (`nvidia-smi`); click opens `btm` in a floating popup | [docs/gpu-status.md](./docs/gpu-status.md) |
-| `scripts/bluetooth-status.sh` | Bluetooth adapter power state waybar module (`bluetoothctl`); click toggles power, right-click opens `blueman-manager` | [docs/bluetooth-status.md](./docs/bluetooth-status.md) |
-| `scripts/network-status.sh` | WiFi radio/connection state waybar module + network/VPN info tooltip (`nmcli`); click opens `nm-connection-editor`, right-click opens `nmtui`, middle-click toggles WiFi | [docs/network-status.md](./docs/network-status.md) |
-| `scripts/audio-switch.sh` | Fuzzel picker to switch the default audio output sink (middle-click on waybar's `pulseaudio` module) | [docs/audio-switch.md](./docs/audio-switch.md) |
-| `scripts/element-desktop.sh` | Wrapper forcing Element onto the `gnome-libsecret` password store (niri isn't detected by Chromium's OSCrypt auto-pick) | [docs/element-desktop.md](./docs/element-desktop.md) |
-
-## Fish functions
-
-Shell aliases (`cat`, `ll`, …) and `supgrade`, a one-command system upgrade: see [docs/fish-functions.md](./docs/fish-functions.md).
+[**docs/**](./docs/README.md) is the wiki: install and maintenance scripts, keybindings, theming, waybar modules, clipboard, and every helper script, grouped by topic.
 
 ## License
 [MIT](./LICENSE)

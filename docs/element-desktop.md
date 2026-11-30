@@ -1,10 +1,8 @@
-[← Back to README](../README.md)
+[← Docs](./README.md) · [README](../README.md)
 
 # `scripts/element-desktop.sh`
 
-Wrapper around Element's binary that forces `--password-store=gnome-libsecret`.
-
-Symlinked to `~/.local/bin/element-desktop` by [`init.sh`](./init.md).
+Wrapper around Element's binary that forces `--password-store=gnome-libsecret`. Linked as `~/.local/bin/element-desktop`, so it shadows `/usr/bin/element-desktop` wherever `~/.local/bin` comes first in `PATH`.
 
 ## Why
 
