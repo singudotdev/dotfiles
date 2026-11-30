@@ -16,7 +16,7 @@ PACKAGES=(
     base-devel man-db                                    # build tooling, man pages
     eza bat bottom fastfetch jq yq cloudflare-speed-cli  # CLI utils
     alacritty starship fish                              # terminal/shell
-    git vim zed                                          # dev tools
+    git vim zed shellcheck                               # dev tools
     element-desktop telegram-desktop                     # Matrix / Telegram clients
     flatpak                                              # Flatseal comes from Flathub below
     lib32-nvidia-utils steam                             # gaming
