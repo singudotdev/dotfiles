@@ -91,12 +91,12 @@ right_format = ""
 palette = "matugen"
 
 [palettes.matugen]
-mgaccent = "#a7d293"
-mgyellow = "#a0cfd1"
-mgpurple = "#bccbb1"
-mggreen = "#1e4e4f"
+mgaccent = "#ffb3b3"
+mgyellow = "#e5c18d"
+mgpurple = "#e6bdbc"
+mggreen = "#5b421a"
 mgred = "#ffb4ab"
-mgblue = "#3d4b36"
+mgblue = "#5d3f3f"
 
 [character]
 format = "$symbol "

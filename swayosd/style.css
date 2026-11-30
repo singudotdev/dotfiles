@@ -1,14 +1,14 @@
 window#osd {
   border-radius: 2px;
-  border: 2px solid #a7d293;
-  background: alpha(#11140f, 0.9);
+  border: 2px solid #ffb3b3;
+  background: alpha(#1a1111, 0.9);
 }
 window#osd #container {
   margin: 16px;
 }
 window#osd image,
 window#osd label {
-  color: #e1e4da;
+  color: #f0dede;
 }
 window#osd progressbar:disabled,
 window#osd image:disabled {
@@ -26,14 +26,14 @@ window#osd segment {
   min-height: inherit;
   border-radius: inherit;
   border: none;
-  background: alpha(#e1e4da, 0.3);
+  background: alpha(#f0dede, 0.3);
 }
 window#osd progress,
 window#osd segment.active {
   min-height: inherit;
   border-radius: inherit;
   border: none;
-  background: #a7d293;
+  background: #ffb3b3;
 }
 window#osd segment {
   margin-left: 8px;

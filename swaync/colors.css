@@ -1,8 +1,8 @@
 :root {
-  --bg: #11140f;
-  --fg: #e1e4da;
-  --accent: #a7d293;
-  --muted: #8d9387;
+  --bg: #1a1111;
+  --fg: #f0dede;
+  --accent: #ffb3b3;
+  --muted: #a08c8c;
   --urgent: #ffb4ab;
-  --bg-selected: #a7d293;
+  --bg-selected: #ffb3b3;
 }
