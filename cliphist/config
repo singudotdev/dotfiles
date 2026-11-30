@@ -1,0 +1,3 @@
+# Defaults for every cliphist call (store, list, decode, ...).
+# Images are capped separately by scripts/clipboard-store-image.sh.
+max-items 100

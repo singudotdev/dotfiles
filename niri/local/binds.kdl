@@ -12,6 +12,9 @@ binds {
     Mod+V hotkey-overlay-title="Clipboard Manager" {
         spawn "clipboard-picker";
     }
+    Mod+Ctrl+V hotkey-overlay-title="Clear Clipboard" {
+        spawn "clipboard-clear";
+    }
     Mod+M hotkey-overlay-title="Task Manager" {
         spawn "alacritty" "-e" "btm";
     }

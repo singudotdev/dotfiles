@@ -2,5 +2,5 @@ spawn-at-startup "/usr/lib/polkit-gnome/polkit-gnome-authentication-agent-1"
 spawn-at-startup "waybar"
 spawn-at-startup "swayosd-server"
 spawn-at-startup "wallpaper"
-spawn-at-startup "wl-paste" "--type" "text" "--watch" "cliphist" "store"
-spawn-at-startup "wl-paste" "--type" "image" "--watch" "cliphist" "store"
+// Clipboard history starts empty each session (wipe runs before the watchers)
+spawn-sh-at-startup "cliphist wipe; wl-paste --type text --watch cliphist store & wl-paste --type image --watch clipboard-store-image"
