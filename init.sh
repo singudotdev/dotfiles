@@ -81,7 +81,7 @@ DOTFILE_LINKS=(
     "autostart:.config/autostart"
     "assets/taskbar-icon.png:Pictures/logos/taskbar-icon.png"
     "assets/taskbar-icon-grey.png:Pictures/logos/taskbar-icon-grey.png"
-    "assets/wallpaper.png:Pictures/wallpaper.png"
+    "assets/wallpaper.jpg:Pictures/wallpaper.jpg"
     "scripts/upgrade-aur.sh:.local/bin/upgrade-aur"
     "scripts/clean-pkgs.sh:.local/bin/clean-pkgs"
     "scripts/powermenu.sh:.local/bin/powermenu"
@@ -253,7 +253,7 @@ done
 WALLPAPER_STATE="${USER_HOME}/.local/state/wallpaper"
 if [ ! -f "$WALLPAPER_STATE" ]; then
     mkdir -p "$(dirname "$WALLPAPER_STATE")"
-    echo "${USER_HOME}/Pictures/wallpaper.png" > "$WALLPAPER_STATE"
+    echo "${USER_HOME}/Pictures/wallpaper.jpg" > "$WALLPAPER_STATE"
     ok "Seeded default wallpaper state"
 fi
 

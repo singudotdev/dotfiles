@@ -98,7 +98,7 @@ If the root filesystem is **btrfs**, run [`./scripts/btrfs-optimize.sh`](./btrfs
 | `autostart/` | `~/.config/autostart` |
 | `assets/taskbar-icon.png` | `~/Pictures/logos/taskbar-icon.png` |
 | `assets/taskbar-icon-grey.png` | `~/Pictures/logos/taskbar-icon-grey.png` |
-| `assets/wallpaper.png` | `~/Pictures/wallpaper.png` |
+| `assets/wallpaper.jpg` | `~/Pictures/wallpaper.jpg` |
 | `scripts/upgrade-aur.sh` | `~/.local/bin/upgrade-aur` |
 | `scripts/clean-pkgs.sh` | `~/.local/bin/clean-pkgs` |
 | `scripts/powermenu.sh` | `~/.local/bin/powermenu` |
