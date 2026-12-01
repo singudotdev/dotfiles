@@ -34,16 +34,17 @@ if ! sudo pacman -Sc --noconfirm; then
 fi
 
 log "Checking for orphaned packages..."
-ORPHANS=$(pacman -Qtdq)
+# pacman -Qtdq exits 1 when there are no orphans, which set -e would abort on.
+mapfile -t ORPHANS < <(pacman -Qtdq || true)
 
-if [ -z "$ORPHANS" ]; then
+if [ "${#ORPHANS[@]}" -eq 0 ]; then
     log "No orphaned packages found."
 else
-    log "Removing orphans: $ORPHANS"
+    log "Removing orphans: ${ORPHANS[*]}"
     # Retry non-interactively in case --noconfirm didn't suppress a prompt.
-    if ! sudo pacman -Rns --noconfirm $ORPHANS; then
+    if ! sudo pacman -Rns --noconfirm "${ORPHANS[@]}"; then
         warn "Orphan removal failed or prompted. Trying force pipe..."
-        echo "y" | sudo pacman -Rns $ORPHANS
+        echo "y" | sudo pacman -Rns "${ORPHANS[@]}"
     fi
 fi
 

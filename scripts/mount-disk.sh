@@ -30,13 +30,13 @@ fail() { echo -e "\033[1;31m[ERR]\033[0m   $*" >&2; exit 1; }
 
 log "=== Storage Device Setup Script ==="
 
-read -p "This script will modify /etc/fstab and create a mount point directory. Do you want to continue? (y/n): " confirm
+read -rp "This script will modify /etc/fstab and create a mount point directory. Do you want to continue? (y/n): " confirm
 [[ "$confirm" =~ ^[yY]$ ]] || { log "Cancelled."; exit 0; }
 
 lsblk -o NAME,SIZE,TYPE,LABEL,MOUNTPOINT,FSTYPE,UUID
 
-read -p "Enter the device name (e.g., sda1) to add to /etc/fstab: " device_name
-read -p "Enter the mount point (absolute path, e.g., /mnt/data): " mount_point
+read -rp "Enter the device name (e.g., sda1) to add to /etc/fstab: " device_name
+read -rp "Enter the mount point (absolute path, e.g., /mnt/data): " mount_point
 
 if [ ! -d "$mount_point" ]; then
     sudo mkdir -p "$mount_point"
