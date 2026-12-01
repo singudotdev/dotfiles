@@ -24,7 +24,7 @@ The binds live in [`niri/local/binds.kdl`](../niri/local/binds.kdl), with Alt-Ta
 
 | Bind | Does |
 | --- | --- |
-| `Mod+Alt+L` | Lock (gtklock) |
+| `Mod+Alt+L` | Lock ([`lock`](./lock.md)) |
 | `Mod+Shift+E` | Quit niri |
 | `Mod+D`, `Mod+Tab` | Overview |
 | `Alt+Tab` / `Alt+Shift+Tab` | Next / previous window on this output |

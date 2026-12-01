@@ -12,7 +12,7 @@ Builds a null-separated fuzzel dmenu list (`Lock`, `Logout`, `Suspend`, `Reboot`
 
 | Choice | Action |
 | --- | --- |
-| Lock | `gtklock` |
+| Lock | [`lock`](./lock.md) |
 | Logout | `niri msg action quit` |
 | Suspend | `systemctl suspend` |
 | Reboot | `systemctl reboot` |

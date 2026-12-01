@@ -26,6 +26,7 @@ Everything in this repo, by topic. Each page covers one script or one part of th
 - [`wallpaper`](./wallpaper.md) — swaybg daemon and picker (`Mod+Y`).
 - [Clipboard](./clipboard.md) — history picker (`Mod+V`), clearing (`Mod+Ctrl+V`) and history limits.
 - [`powermenu`](./powermenu.md) — lock/logout/suspend/reboot/shutdown (`Mod+X`).
+- [`lock`](./lock.md) — gtklock with the repo's style and the current wallpaper (`Mod+Alt+L`).
 - [`workspace-rename`](./workspace-rename.md) — names the focused workspace (`Ctrl+Shift+R`).
 
 ## App fixes

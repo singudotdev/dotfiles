@@ -35,10 +35,6 @@ output_path = "~/.config/waybar/config.jsonc"
 input_path = "templates/swaync-colors.css"
 output_path = "~/.config/swaync/colors.css"
 
-[templates.gtklock-config]
-input_path = "templates/gtklock-config.ini"
-output_path = "~/.config/gtklock/config.ini"
-
 [templates.gtklock-colors]
 input_path = "templates/gtklock-colors.css"
 output_path = "~/.config/gtklock/colors.css"

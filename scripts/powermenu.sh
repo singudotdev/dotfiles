@@ -6,7 +6,7 @@ choice=$(printf 'Lock\0icon\x1fsystem-lock-screen\nLogout\0icon\x1fsystem-log-ou
     | fuzzel --dmenu --prompt "Power menu: ")
 
 case "$choice" in
-    Lock)     gtklock ;;
+    Lock)     lock ;;
     Logout)   niri msg action quit ;;
     Suspend)  systemctl suspend ;;
     Reboot)   systemctl reboot ;;

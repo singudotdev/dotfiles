@@ -87,6 +87,7 @@ DOTFILE_LINKS=(
     "scripts/upgrade-aur.sh:.local/bin/upgrade-aur"
     "scripts/clean-pkgs.sh:.local/bin/clean-pkgs"
     "scripts/powermenu.sh:.local/bin/powermenu"
+    "scripts/lock.sh:.local/bin/lock"
     "scripts/clipboard-picker.sh:.local/bin/clipboard-picker"
     "scripts/clipboard-clear.sh:.local/bin/clipboard-clear"
     "scripts/clipboard-store-image.sh:.local/bin/clipboard-store-image"
