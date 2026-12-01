@@ -7,8 +7,8 @@ Everything in this repo, by topic. Each page covers one script or one part of th
 ## Install
 
 - [`init.sh`](./init.md) — one-time bootstrap after a fresh archinstall: packages, configs, system tweaks, reboot.
-- [`btrfs-optimize.sh`](./btrfs-optimize.md) — compression, scrub, snapper and boot-menu snapshots on a btrfs root (run once after `init.sh`).
-- [`mount-disk.sh`](./mount-disk.md) — adds a storage device to `/etc/fstab` and links its folders into `$HOME`.
+- [`btrfs-optimize`](./btrfs-optimize.md) — compression, scrub, snapper and boot-menu snapshots on a btrfs root (run once after `init.sh`).
+- [`mount-disk`](./mount-disk.md) — adds a storage device to `/etc/fstab` and links its folders into `$HOME`.
 
 ## Maintenance
 
@@ -35,6 +35,6 @@ Everything in this repo, by topic. Each page covers one script or one part of th
 
 ## Conventions
 
-- Scripts that the desktop calls (binds, waybar modules, autostart) are linked by `init.sh` to `~/.local/bin/<name>`, without the `.sh`, so configs call them by bare name. `btrfs-optimize.sh` and `mount-disk.sh` are run from the repo instead.
+- Every script in `scripts/` is linked by `init.sh` to `~/.local/bin/<name>`, without the `.sh`, so configs and the shell call them by bare name.
 - Every config directory is linked into `~/.config` rather than copied, so editing a file under `~/.config` edits the repo. The full list is `DOTFILE_LINKS` in [`init.sh`](../init.sh).
 - `Mod` is the Super key.

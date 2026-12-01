@@ -72,4 +72,4 @@ Package installation, rustup and the sudoers setup abort the script on failure. 
 
 ## After the reboot
 
-If the root filesystem is **btrfs**, run [`./scripts/btrfs-optimize.sh`](./btrfs-optimize.md) once (`init.sh` prints a reminder). On XFS there's nothing to do; `supgrade` just skips snapshots.
+If the root filesystem is **btrfs**, run [`btrfs-optimize`](./btrfs-optimize.md) once (`init.sh` prints a reminder). On XFS there's nothing to do; `supgrade` just skips snapshots.

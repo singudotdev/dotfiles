@@ -5,12 +5,12 @@
 An interactive script that helps you add a storage device to `/etc/fstab`, mount it persistently, and optionally symlink any of its folders that match common home directory names (`Pictures`, `Projects`, `.config`, `.ssh`, etc.) into `$HOME`.
 
 > [!NOTE]
-> Run `mount-disk.sh` as your normal user, not with `sudo`. It calls `sudo` itself for the individual steps that need root (creating the mount point, backing up and editing `/etc/fstab`, reloading systemd, mounting), so the mount point ends up owned by you instead of root.
+> Run `mount-disk` (linked by `init.sh` to `~/.local/bin`) as your normal user, not with `sudo`. It calls `sudo` itself for the individual steps that need root (creating the mount point, backing up and editing `/etc/fstab`, reloading systemd, mounting), so the mount point ends up owned by you instead of root.
 
 ## Usage
 
 ```bash
-./scripts/mount-disk.sh
+mount-disk
 ```
 
 ## What it does

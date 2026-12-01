@@ -99,6 +99,8 @@ DOTFILE_LINKS=(
     "scripts/audio-switch.sh:.local/bin/audio-switch"
     "scripts/bluetooth-status.sh:.local/bin/bluetooth-status"
     "scripts/network-status.sh:.local/bin/network-status"
+    "scripts/btrfs-optimize.sh:.local/bin/btrfs-optimize"
+    "scripts/mount-disk.sh:.local/bin/mount-disk"
 )
 
 GIT_EMAIL="contact@singu.dev"
@@ -366,7 +368,7 @@ ok "Setup complete!"
 
 if [[ "$(findmnt -no FSTYPE /)" == "btrfs" ]]; then
     echo ""
-    log "Root is btrfs — after rebooting, run ./scripts/btrfs-optimize.sh to apply compression, scrub, and snapshot tuning (see docs/btrfs-optimize.md)."
+    log "Root is btrfs — after rebooting, run btrfs-optimize to apply compression, scrub, and snapshot tuning (see docs/btrfs-optimize.md)."
 fi
 
 echo ""

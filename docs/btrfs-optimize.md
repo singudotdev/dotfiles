@@ -5,7 +5,7 @@
 Applies the btrfs tuning used on this workstation to whatever btrfs filesystem currently hosts `/`.
 
 > [!NOTE]
-> Run `btrfs-optimize.sh` as your normal user, not with `sudo`. It calls `sudo` itself for the individual steps that need root, so the Steam subvolume and mount point end up owned by you instead of root.
+> Run `btrfs-optimize` (linked by `init.sh` to `~/.local/bin`) as your normal user, not with `sudo`. It calls `sudo` itself for the individual steps that need root, so the Steam subvolume and mount point end up owned by you instead of root.
 
 > [!WARNING]
 > This edits `/etc/fstab`, remounts live filesystems, moves `~/.local/share/Steam` into a new subvolume (if there's existing data), and — if GRUB is installed — adds a hook to `/etc/mkinitcpio.conf` and regenerates the initramfs and `grub.cfg`. It's safe to re-run — every phase detects whether it already applied and skips — but review it before running on a system you care about, and reboot to confirm the system boots cleanly with the new fstab and boot menu.
@@ -15,7 +15,7 @@ Applies the btrfs tuning used on this workstation to whatever btrfs filesystem c
 Run once after a fresh install, or any time to bring an existing system in line. It works on whatever device backs `/`; nothing is machine-specific.
 
 ```bash
-./scripts/btrfs-optimize.sh
+btrfs-optimize
 ```
 
 ## What it does
