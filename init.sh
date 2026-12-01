@@ -17,6 +17,7 @@ PACKAGES=(
     eza bat bottom fastfetch jq yq cloudflare-speed-cli  # CLI utils
     alacritty starship fish                              # terminal/shell
     git vim zed shellcheck                               # dev tools
+    rustup                                               # Rust toolchain manager
     element-desktop telegram-desktop                     # Matrix / Telegram clients
     flatpak                                              # Flatseal comes from Flathub below
     lib32-nvidia-utils steam                             # gaming
@@ -164,15 +165,14 @@ ok "Packages installed"
 # 2. Rust toolchain
 # ============================================================
 step "Installing Rust toolchain (rustup)"
-# --no-modify-path: fish/conf.d/rustup.fish (linked below) already sources
-# ~/.cargo/env.fish, and letting rustup write it here would just get backed
-# up when the fish config dir is replaced with the symlink.
-curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y --no-modify-path \
-    || fail "rustup install failed"
+# rustup itself comes from the official repos (PACKAGES above); this only
+# installs the stable toolchain. Crates installed with `cargo install` land in
+# ~/.cargo/bin, which fish/conf.d/rustup.fish (linked below) adds to PATH;
+# this shell needs it too.
+rustup default stable || fail "Rust toolchain install failed"
 ok "Rust installed"
 
-# The installer doesn't touch this shell's PATH, so load cargo's env here.
-source "$HOME/.cargo/env"
+export PATH="$HOME/.cargo/bin:$PATH"
 cargo install "${CARGO_PACKAGES[@]}" || warn "Failed to install some cargo packages"
 ok "Cargo packages processed"
 
@@ -289,7 +289,8 @@ ok "swaync enabled"
 # ============================================================
 step "Disabling Bluetooth auto-enable"
 if [ -f /etc/bluetooth/main.conf ]; then
-    sudo sed -i 's/^#AutoEnable=true/AutoEnable=false/' /etc/bluetooth/main.conf
+    # Matches the option whether it's still commented out or already set.
+    sudo sed -i 's/^#\?AutoEnable=.*/AutoEnable=false/' /etc/bluetooth/main.conf
     ok "Bluetooth configured"
 else
     warn "Bluetooth not installed, skipping"
@@ -324,9 +325,9 @@ curl -fsSL https://claude.ai/install.sh | sh || warn "Claude Code install failed
 # ============================================================
 # 13. Setting Dark Theme for GTK
 # ============================================================
-step Setting Dark Theme for GTK
+step "Setting GTK dark theme"
 gsettings set org.gnome.desktop.interface color-scheme prefer-dark
-ok Dark Theme for GTK setted
+ok "GTK dark theme set"
 
 # ============================================================
 # 14. Disable IPv6

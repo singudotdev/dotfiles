@@ -29,11 +29,11 @@ cd dotfiles
 
 3. **System update & package install** — `pacman -Syu --needed` with the packages listed in `PACKAGES`. Everything comes from official Arch repos; AUR packages are handled in step 7.
 
-4. **Install the Rust toolchain** — runs the official rustup installer (`curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs \| sh`) non-interactively with `-y --no-modify-path`, then `cargo install`s each crate in `CARGO_PACKAGES`:
+4. **Install the Rust toolchain** — `rustup` comes from the official repos (it's in `PACKAGES`, see [ArchWiki: Rust § Arch Linux package](https://wiki.archlinux.org/title/Rust#Arch_Linux_package)); this step runs `rustup default stable`, then `cargo install`s each crate in `CARGO_PACKAGES`:
     - `cargo-binstall` — installs prebuilt crate binaries instead of compiling them
     - `cargo-clean-recursive` — runs `cargo clean` across every project under a directory
 
-    `--no-modify-path` because [`fish/conf.d/rustup.fish`](../fish/conf.d/rustup.fish) already adds cargo to `PATH`. Otherwise rustup would create a real `~/.config/fish` that step 8 then backs up and replaces.
+    Installed crates land in `~/.cargo/bin`, which [`fish/conf.d/rustup.fish`](../fish/conf.d/rustup.fish) adds to `PATH` (`fish_add_path`); the script adds it to its own `PATH` for the `cargo install` run.
 
 5. **Sudo configuration** — writes `/etc/sudoers.d/00_<user>` (full, still password-gated `ALL=(ALL) ALL` access) and `/etc/sudoers.d/10_defaults` (shorter timestamp timeout, `log_input`/`log_output` to `/var/log/sudo.log`), validating both with `visudo -c` before trusting them.
 
