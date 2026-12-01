@@ -2,3 +2,6 @@
 .brain/
 CLAUDE.md
 .claude/settings.local.json
+
+# fish universal variables: machine state fish rewrites itself
+fish/fish_variables
