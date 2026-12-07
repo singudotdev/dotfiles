@@ -34,6 +34,8 @@ output_path = "~/.config/waybar/config.jsonc"
 [templates.swaync]
 input_path = "templates/swaync-colors.css"
 output_path = "~/.config/swaync/colors.css"
+# Reloads the CSS in place, which keeps the notification history.
+post_hook = "swaync-client -rs"
 
 [templates.gtklock-colors]
 input_path = "templates/gtklock-colors.css"
@@ -49,9 +51,8 @@ output_path = "~/.config/gtk-4.0/gtk.css"
 # GTK only reads gtk.css once at startup; SIGUSR2 can't reload it, so these
 # need a real restart. protonvpn-app also doesn't reliably re-register its
 # tray icon after waybar restarts, so it's restarted here too. Only one of
-# the two (identical) gtk3/gtk4 templates needs this. swaync goes through
-# systemd, which owns it (see init.sh).
-post_hook = "systemctl --user restart swaync; pkill -x waybar; pkill -x nautilus; pkill -x protonvpn-app; setsid waybar >/dev/null 2>&1 & setsid nautilus --gapplication-service >/dev/null 2>&1 & setsid protonvpn-app --start-minimized >/dev/null 2>&1 &"
+# the two (identical) gtk3/gtk4 templates needs this.
+post_hook = "pkill -x waybar; pkill -x nautilus; pkill -x protonvpn-app; setsid waybar >/dev/null 2>&1 & setsid nautilus --gapplication-service >/dev/null 2>&1 & setsid protonvpn-app --start-minimized >/dev/null 2>&1 &"
 
 [templates.fuzzel]
 input_path = "templates/fuzzel.ini"

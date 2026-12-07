@@ -8,7 +8,7 @@
 
 1. [`wallpaper`](./wallpaper.md) (`Mod+Y`, or at login) applies the image and runs `matugen image <path> -t scheme-tonal-spot -m smart -q`. `-m smart` picks light or dark from the image.
 2. matugen renders each `[templates.*]` entry of [`matugen/config.toml`](../matugen/config.toml) from [`matugen/templates/`](../matugen/templates) to its file under `~/.config`. Those paths are links into this repo, so the generated files land in the repo.
-3. `post_hook`s restart what can't reload itself (table below).
+3. `post_hook`s reload or restart whatever doesn't pick up the new file by itself (table below).
 
 ## Generated files
 
@@ -16,7 +16,7 @@
 | --- | --- | --- |
 | `niri-colors.kdl` | `niri/local/colors.kdl` | niri's live config reload |
 | `waybar-colors.css`, `waybar-config.jsonc` | `waybar/colors.css`, `waybar/config.jsonc` | waybar restart (GTK hook) |
-| `swaync-colors.css` | `swaync/colors.css` | swaync restart (GTK hook) |
+| `swaync-colors.css` | `swaync/colors.css` | `swaync-client -rs` (own hook) |
 | `gtk-colors.css` | `gtk-3.0/gtk.css`, `gtk-4.0/gtk.css` | GTK hook, see below |
 | `gtklock-colors.css` | `gtklock/colors.css` | next lock |
 | `fuzzel.ini` | `fuzzel/fuzzel.ini` | next launch |
@@ -33,7 +33,7 @@ Templates only read matugen's own roles (`primary`, `secondary`, `tertiary`, `er
 
 ## GTK apps
 
-GTK reads `gtk.css` only at startup, so the `gtk4` template's `post_hook` restarts waybar, swaync (through `systemctl --user`), nautilus and `protonvpn-app` after each change. ProtonVPN also needs it because it doesn't reliably re-register its tray icon after waybar restarts; it comes back with `--start-minimized` so its window doesn't open.
+GTK reads `gtk.css` only at startup, so the `gtk4` template's `post_hook` restarts waybar, nautilus and `protonvpn-app` after each change. ProtonVPN also needs it because it doesn't reliably re-register its tray icon after waybar restarts; it comes back with `--start-minimized` so its window doesn't open.
 
 ## Committing a new theme
 
