@@ -17,6 +17,7 @@ Everything for Fedora KDE, by topic. The code stays the source of truth for exac
 
 ## Fixes
 
+- [Element](./element.md) — encryption with KWallet in the Flatpak.
 - [Login screen](./login-screen.md) — the Dracula SDDM theme on Plasma 6.8.
 
 ## Conventions

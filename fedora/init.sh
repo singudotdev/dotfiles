@@ -37,6 +37,7 @@ REMOVE_PACKAGES=(
     kmines kpat kmouth kamoso dragon elisa-player kolourpaint
     kmail kmail-account-wizard kontact korganizer kaddressbook ktnef
     pim-sieve-editor pim-data-exporter akonadi-import-wizard kdepim-addons
+    neochat                                              # Element instead
     'libreoffice-*'
 )
 
@@ -44,6 +45,7 @@ REMOVE_PACKAGES=(
 FLATPAKS=(
     com.protonvpn.www me.proton.Mail me.proton.Pass
     org.onlyoffice.desktopeditors
+    im.riot.Riot                                         # Element (Matrix)
     com.stremio.Stremio com.vysp3r.ProtonPlus
 )
 
@@ -182,6 +184,8 @@ step "Installing Flatpak applications"
 sudo flatpak remote-add --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
 sudo flatpak install -y --noninteractive flathub "${FLATPAKS[@]}" || warn "Failed to install some Flathub apps"
 sudo flatpak install -y --noninteractive fedora "${FEDORA_FLATPAKS[@]}" || warn "Failed to install some Fedora flatpaks"
+# Element keeps its encryption key in KWallet, which its sandbox cannot reach
+flatpak override --user --talk-name=org.kde.kwalletd6 im.riot.Riot || warn "Element will not reach KWallet"
 ok "Flatpaks processed"
 
 # ============================================================

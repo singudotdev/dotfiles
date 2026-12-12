@@ -9,8 +9,8 @@ It asks for confirmation before starting and again before uninstalling anything,
 | Step | What it does |
 | --- | --- |
 | Repositories | Adds RPM Fusion, Brave's and GitHub CLI's |
-| Packages | Installs the lists at the top of `init.sh`, codecs and Intel video drivers included, and uninstalls KDE PIM, games, LibreOffice and a few other apps |
-| Flatpaks | Proton VPN, Mail and Pass, ONLYOFFICE, Stremio, ProtonPlus (Flathub) and GIMP (Fedora) |
+| Packages | Installs the lists at the top of `init.sh`, codecs and Intel video drivers included, and uninstalls KDE PIM, games, LibreOffice, NeoChat and a few other apps |
+| Flatpaks | Proton VPN, Mail and Pass, ONLYOFFICE, Element, Stremio, ProtonPlus (Flathub) and GIMP (Fedora). [Element gets access to KWallet](./element.md) |
 | Outside dnf | Claude Code, Zed and starship with their official installers, Hack Nerd Font |
 | Themes | [`fetch-themes.py`](./themes.md) downloads Dracula, Karousel and Geometry Change from the KDE Store and checks their SHA-256 |
 | Login screen | SDDM with the Dracula theme and the [Plasma 6.8 workaround](./login-screen.md) |
