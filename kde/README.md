@@ -34,6 +34,44 @@ Karousel moves windows without animating them. For animations, install [Geometry
 
 The duration is 250 ms by default and can be changed in the effect's settings. Tested with version 1.5.
 
+## Login screen: Dracula SDDM theme on Plasma 6.8
+
+**Symptom:** SDDM ignores the theme and shows its built-in one. The log (`journalctl -b | grep sddm-greeter`) says:
+
+```text
+Main.qml:204:9: VirtualKeyboardLoader is not a type
+```
+
+**Cause:** Plasma 6.8 [removed that component](https://github.com/KDE/plasma-workspace/commit/f1c83d153768faf16a35993465957f3902534e3e) and `Dracula-Plasma6` still uses it. Upstream fix, not merged yet as of December 2026: [dracula/gtk#319](https://github.com/dracula/gtk/pull/319).
+
+**Workaround:** add a stand-in component to the theme. It disables the on-screen keyboard on the login screen.
+
+```sh
+sudo tee /usr/share/sddm/themes/Dracula-Plasma6/components/VirtualKeyboardLoader.qml >/dev/null <<'EOF'
+// Stand-in for the VirtualKeyboardLoader that newer Plasma no longer ships.
+// It disables the on-screen keyboard (its button stays hidden).
+import QtQuick 2.15
+
+Item {
+    property Item screenRoot
+    property Item mainStack
+    property Item mainBlock
+    property Item passwordField
+    readonly property bool keyboardActive: false
+    readonly property int status: Loader.Null
+    function showHide() {}
+}
+EOF
+```
+
+To check it without rebooting, run this and close the window afterwards:
+
+```sh
+sddm-greeter-qt6 --test-mode --theme /usr/share/sddm/themes/Dracula-Plasma6
+```
+
+Reinstalling or updating the theme may remove the file. Other themes fail with the same error, but may need different properties in the stand-in.
+
 ## What it changes
 
 - **Shortcuts:** takes over the keys below from any other KDE action, and clears every Karousel shortcut that is not listed.
