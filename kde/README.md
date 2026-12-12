@@ -25,6 +25,15 @@ Keep the folder where it is afterwards: `Ctrl+Shift+R` runs `rename-desktop.sh` 
 
 Running it again is safe. It ends with `N/N actions assigned`; anything that could not be set is listed as `FAILED`, and apps that are not installed yet as `WARNING`.
 
+## Animations
+
+Karousel moves windows without animating them. For animations, install [Geometry Change](https://github.com/peterfajdiga/kwin4_effect_geometry_change), a KWin effect by the author of Karousel. `apply.py` does not install it.
+
+1. Open **System Settings → Window Management → Desktop Effects → Get New…**, search for "Geometry Change" and install it.
+2. Back in the list, tick **Geometry Change** and press **Apply**. Installing it does not enable it.
+
+The duration is 250 ms by default and can be changed in the effect's settings. Tested with version 1.5.
+
 ## What it changes
 
 - **Shortcuts:** takes over the keys below from any other KDE action, and clears every Karousel shortcut that is not listed.
