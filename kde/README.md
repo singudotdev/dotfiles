@@ -10,8 +10,8 @@ Tested on Fedora, Plasma 6.8.4 (Wayland), Karousel 0.19.
 
    | Distro | Packages |
    | --- | --- |
-   | Fedora | `python3-dbus kdialog qt6-qttools` |
-   | Arch | `python-dbus kdialog qt6-tools` |
+   | Fedora | `python3-dbus kdialog qt6-qttools aurorae` |
+   | Arch | `python-dbus kdialog qt6-tools aurorae` |
 
 2. Install Karousel: **System Settings → Window Management → KWin Scripts → Get New…**, search for "Karousel".
 3. Have the apps I always use: Alacritty, Brave Origin and Zed. Their keys are bound even if an app is not installed yet.
@@ -72,11 +72,24 @@ sddm-greeter-qt6 --test-mode --theme /usr/share/sddm/themes/Dracula-Plasma6
 
 Reinstalling or updating the theme may remove the file. Other themes fail with the same error, but may need different properties in the stand-in.
 
+## Window border
+
+Like niri's focus ring: 1 px in `#bd93f9` around the active window and `#6272a4` around the others. `apply.py` installs [`NiriRing`](./NiriRing), a window decoration theme that has no title bar, only that border. It uses KDE's own Aurorae engine.
+
+KWin can only draw it around windows that let it decorate them:
+
+- **Alacritty:** remove the `decorations = "None"` line from `alacritty.toml`. The copy in [`alacritty/`](../alacritty) has it, for niri.
+- **Zed:** add `"window_decorations": "server"` to `settings.json`.
+- **Brave:** in `brave://settings/appearance`, turn on **Use system title bar and borders**.
+
+Without title bars, drag windows while holding `Mod`, and close them with `Mod+Q`. To change the colours edit `NiriRing/decoration.svg` and run `apply.py` again. To go back, pick another theme in **System Settings → Colors & Themes → Window Decorations**.
+
 ## What it changes
 
 - **Shortcuts:** takes over the keys below from any other KDE action, and clears every Karousel shortcut that is not listed.
 - **Virtual desktops:** adds desktops up to 9, stacked vertically like niri workspaces.
 - **Karousel:** enables it, sets 8 px gaps and column widths of ⅓, ½ and ⅔. It also patches the installed script so that new windows take half the screen, like niri. Log out and back in after the first run, because KWin keeps the old script in memory. Updating Karousel removes the patch: run `apply.py` again.
+- **Window decoration:** replaces yours with `NiriRing`.
 - **Launchers:** creates `~/.local/share/applications/net.local.niri-*.desktop`.
 
 ## Keys

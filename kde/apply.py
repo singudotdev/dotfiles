@@ -230,6 +230,16 @@ def patch_karousel():
     print("Karousel patched: log out and back in to load it")
 
 
+def setup_decoration():
+    """niri's ring around windows: an Aurorae theme that is only a 1 px border."""
+    shutil.copytree(Path(__file__).resolve().parent / "NiriRing",
+                    HOME / ".local/share/aurorae/themes/NiriRing", dirs_exist_ok=True)
+    options = {"library": "org.kde.kwin.aurorae.v2", "theme": "__aurorae__svg__NiriRing",
+               "BorderSize": "Normal", "BorderSizeAuto": "false"}
+    for key, value in options.items():
+        subprocess.run(["kwriteconfig6", "--file", "kwinrc", "--group", "org.kde.kdecoration2", "--key", key, value], check=True)
+
+
 def setup_karousel():
     patch_karousel()
     subprocess.run(["kwriteconfig6", "--file", "kwinrc", "--group", "Plugins", "--key", "karouselEnabled", "true"], check=True)
@@ -247,6 +257,7 @@ def apply():
     check_requirements()
     backup()
     setup_desktops()
+    setup_decoration()
     setup_karousel()
     setup_launchers()
 
