@@ -60,7 +60,7 @@ CARGO_PACKAGES=(
     cargo-clean-recursive
 )
 
-# Dotfiles to symlink, one per line: "path in this repo:target under $HOME"
+# Dotfiles to symlink, one per line: "path in this folder:target under $HOME"
 DOTFILE_LINKS=(
     "bottom/bottom.toml:.config/bottom/bottom.toml"
     "fish:.config/fish"

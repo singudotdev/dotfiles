@@ -1,4 +1,4 @@
-name: shellcheck
+name: lint
 
 on:
   push:
@@ -19,4 +19,8 @@ jobs:
       - name: Lint shell scripts
         run: |
           shellcheck --version
-          shellcheck init.sh scripts/*.sh
+          shellcheck arch/init.sh arch/migrate.sh arch/scripts/*.sh fedora/init.sh fedora/rename-desktop.sh
+      - name: Check Python syntax
+        run: python3 -m py_compile fedora/*.py
+      - name: Check for broken links
+        run: test -z "$(find . -xtype l | tee /dev/stderr)"

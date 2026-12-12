@@ -13,7 +13,7 @@ A fresh Arch install doesn't include `git`; install it first with `sudo pacman -
 
 ```bash
 git clone https://github.com/singudotdev/dotfiles.git
-cd dotfiles
+cd dotfiles/arch
 
 ./init.sh   # as your normal user, not root — it calls sudo itself
 ```

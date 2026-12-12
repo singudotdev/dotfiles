@@ -1,8 +1,5 @@
-# Matugen color generation (see matugen/templates/alacritty-colors.toml).
-# Alacritty watches imported files too, so a regenerated scheme applies to
-# open windows without a reload hook.
+# Shared by Arch and Fedora; each alacritty.toml imports this and adds its own.
 [general]
-import = ["~/.config/alacritty/matugen.toml"]
 live_config_reload = true
 
 # Font Configuration (same family as fuzzel; Nerd glyphs for starship)
@@ -12,7 +9,6 @@ size = 12
 
 # Window Configuration
 [window]
-decorations = "None"
 padding = { x = 12, y = 12 }
 dynamic_padding = true
 opacity = 0.92

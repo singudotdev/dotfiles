@@ -1,0 +1,10 @@
+# base.toml holds everything shared with Fedora (common/ in the repo).
+# Colours come from matugen (see matugen/templates/alacritty-colors.toml).
+# Alacritty watches imported files too, so a regenerated scheme applies to
+# open windows without a reload hook.
+[general]
+import = ["~/.config/alacritty/base.toml", "~/.config/alacritty/matugen.toml"]
+
+# no title bar or border: niri draws its own focus ring
+[window]
+decorations = "None"

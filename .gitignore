@@ -4,4 +4,7 @@ CLAUDE.md
 .claude/settings.local.json
 
 # fish universal variables: machine state fish rewrites itself
-fish/fish_variables
+arch/fish/fish_variables
+fedora/config/fish/fish_variables
+
+__pycache__/

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Make KDE Plasma 6 + Karousel behave like my niri setup. See README.md.
+"""Make KDE Plasma 6 + Karousel behave like my niri setup. See docs/apply.md.
 
   ./apply.py            apply (takes a backup first)
   ./apply.py --restore  put the shortcuts back as they were in the first backup
@@ -119,6 +119,7 @@ bind("org.kde.spectacle.desktop", "RectangularRegionScreenShot", "Print")
 bind("org.kde.spectacle.desktop", "FullScreenScreenShot", "Ctrl+Print")
 bind("org.kde.spectacle.desktop", "ActiveWindowScreenShot", "Alt+Print")
 
+
 def find(*programs):
     """Return the first program that exists, or None."""
     for program in programs:
@@ -151,7 +152,7 @@ def check_requirements():
         sys.exit("Missing commands: " + ", ".join(missing))
     scripts = (HOME / ".local/share/kwin/scripts/karousel", Path("/usr/share/kwin/scripts/karousel"))
     if not any(path.is_dir() for path in scripts):
-        sys.exit("Karousel is not installed. Install it first (see README.md).")
+        sys.exit("Karousel is not installed. Install it first (see docs/apply.md).")
 
 
 def backup():

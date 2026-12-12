@@ -1,0 +1,1 @@
+../../../common/fish/config.fish
