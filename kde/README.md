@@ -1,0 +1,113 @@
+# niri keybindings on KDE Plasma
+
+Makes KDE Plasma 6 with [Karousel](https://github.com/peterfajdiga/karousel) (scrollable tiling) respond to the same keys as my niri setup ([`niri/local/binds.kdl`](../niri/local/binds.kdl)).
+
+Tested on Fedora, Plasma 6.8.4 (Wayland), Karousel 0.19.
+
+## Install
+
+1. Install the dependencies:
+
+   | Distro | Packages |
+   | --- | --- |
+   | Fedora | `python3-dbus kdialog qt6-qttools` |
+   | Arch | `python-dbus kdialog qt6-tools` |
+
+2. Install Karousel: **System Settings → Window Management → KWin Scripts → Get New…**, search for "Karousel".
+3. Have the apps I always use: Alacritty, Brave Origin and Zed. Their keys are bound even if an app is not installed yet.
+4. From this folder, inside a Plasma session and **without** `sudo`:
+
+   ```sh
+   ./apply.py
+   ```
+
+Keep the folder where it is afterwards: `Ctrl+Shift+R` runs `rename-desktop.sh` from here. If you move it, run `apply.py` again.
+
+Running it again is safe. It ends with `N/N actions assigned`; anything that could not be set is listed as `FAILED`, and apps that are not installed yet as `WARNING`.
+
+## What it changes
+
+- **Shortcuts:** takes over the keys below from any other KDE action, and clears every Karousel shortcut that is not listed.
+- **Virtual desktops:** adds desktops up to 9, stacked vertically like niri workspaces.
+- **Karousel:** enables it, sets 8 px gaps and column widths of ⅓, ½ and ⅔.
+- **Launchers:** creates `~/.local/share/applications/net.local.niri-*.desktop`.
+
+## Keys
+
+`Mod` is the Meta (Super) key.
+
+### Windows and columns
+
+| Keys | Action |
+| --- | --- |
+| `Mod` + `H` `J` `K` `L` / arrows | Focus left, down, up, right |
+| `Mod+Shift` + `H` `L` / `←` `→` | Move column left, right |
+| `Mod+Shift` + `J` `K` / `↓` `↑` | Move window down, up |
+| `Mod+Home` / `Mod+End` | Focus first / last column |
+| `Mod+Ctrl+Home` / `Mod+Ctrl+End` | Move column to start / end |
+| `Mod+[` | Move window into the column on the left, or out to its own |
+| `Mod+]` / `Mod+.` | Same, to the right |
+| `Mod+Q` / `Alt+F4` | Close window |
+| `Mod+F` | Maximize |
+| `Mod+Shift+F` | Fullscreen |
+| `Mod+Shift+Q` | Toggle floating |
+| `Mod+W` | Toggle stacked column |
+| `Mod+C` | Center focused window |
+| `Mod+R` | Cycle column width |
+| `Mod+-` / `Mod+=` | Narrower / wider column |
+| `Mod+Shift+=` | Taller window |
+
+### Desktops and monitors
+
+| Keys | Action |
+| --- | --- |
+| `Mod+1`…`9` | Go to desktop |
+| `Mod+Shift+1`…`9` | Send column to desktop |
+| `Mod+U` / `Mod+PgDown` | Desktop below |
+| `Mod+I` / `Mod+PgUp` | Desktop above |
+| `Mod+Ctrl` + `U` / `↓` | Send column to the desktop below |
+| `Mod+Ctrl` + `I` / `↑` | Send column to the desktop above |
+| `Mod+Ctrl` + `H` `L` / `←` `→` | Focus monitor left, right |
+| `Mod+Ctrl` + `J` `K` | Focus monitor below, above |
+| `Mod+Ctrl+Shift` + `H` `J` `K` `L` / arrows | Move window to that monitor |
+| `Mod+Ctrl+Enter` | Bring the tiling grid to the current monitor |
+| `Mod+D` / `Mod+Tab` | Overview |
+| `Ctrl+Shift+R` | Rename desktop |
+
+### Apps and system
+
+| Keys | Action |
+| --- | --- |
+| `Mod+Space` / `Alt+Space` | KRunner |
+| `Mod+T` | Alacritty |
+| `Mod+B` | Brave |
+| `Mod+Z` | Zed |
+| `Mod+Shift+N` | Open `~/notes.md` in Zed |
+| `Mod+M` / `Ctrl+Alt+Del` | System Monitor |
+| `Mod+V` / `Mod+Ctrl+V` | Clipboard history / clear it |
+| `Mod+Alt+L` | Lock screen |
+| `Mod+X` / `Mod+Shift+E` | Logout screen |
+| `Mod+Shift+P` | Turn off screens |
+| `Print` | Screenshot of a region |
+| `Ctrl+Print` / `Alt+Print` | Screenshot of everything / active window |
+
+## Differences from niri
+
+- Karousel tiles on **one monitor at a time**.
+- Sending a column to another desktop does not follow it.
+- `Mod+-` / `Mod+=` step between widths instead of changing by 10 %.
+- System Monitor replaces `btm`, and KRunner replaces fuzzel.
+- Not ported: notification center (`Mod+N`), wallpaper picker (`Mod+Y`), floating/tiling focus switch (`Mod+Shift+V`), preset and reset window height, expand column, center visible columns, moving whole workspaces, `Mod` + mouse wheel, shortcut help, shortcut inhibit and `Ctrl` + volume keys.
+- Symbol keys (`[` `]` `-` `=` `.`) can be awkward or unreachable on some keyboard layouts.
+
+## Undo
+
+```sh
+./apply.py --restore
+```
+
+This restores the **shortcuts only**, as they were before the first run. The new desktops, the Karousel settings and the launcher files stay. Backups of `kglobalshortcutsrc` and `kwinrc` from every run are in `~/.config/niri-binds-backup/`.
+
+## Changing a key
+
+Edit the list near the top of `apply.py` and run it again. Shortcuts changed by hand in System Settings are overwritten on the next run if they are part of that list, belong to Karousel or use one of its keys.

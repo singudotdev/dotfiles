@@ -20,6 +20,7 @@ Personal dotfiles for an Arch Linux desktop running [niri](https://github.com/Ya
 | Directory | Description |
 | --- | --- |
 | [`niri`](./niri) | Config for the [niri](https://github.com/YaLTeR/niri) scrollable-tiling Wayland compositor (`local/` holds the split-out fragments included from `config.kdl`) — binds in [docs/keybindings.md](./docs/keybindings.md) |
+| [`kde`](./kde) | Makes KDE Plasma 6 with [Karousel](https://github.com/peterfajdiga/karousel) use the niri keybindings, applied with `kde/apply.py` — see [kde/README.md](./kde/README.md) |
 | [`waybar`](./waybar) | Config for [Waybar](https://github.com/Alexays/Waybar), the top bar — see [docs/waybar.md](./docs/waybar.md) |
 | [`autostart`](./autostart) | XDG autostart overrides (`~/.config/autostart`) that hide `blueman-applet`/`nm-applet` — see [docs/waybar.md](./docs/waybar.md#tray-applets) |
 | [`cliphist`](./cliphist) | [cliphist](https://github.com/sentriz/cliphist) config: clipboard history limits — see [docs/clipboard.md](./docs/clipboard.md) |
