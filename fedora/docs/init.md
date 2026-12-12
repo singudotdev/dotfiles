@@ -4,7 +4,7 @@
 
 Turns a new Fedora KDE install into a copy of my desktop. See the [quick start](../README.md#quick-start) to run it.
 
-It asks for confirmation before starting and again before uninstalling anything, asks for your password and, if none is set, your git email, and reboots at the end. Like the Arch one, it runs from top to bottom with its lists at the top. Running it again is safe: it keeps themes and links that are already there, and renames anything a link replaces to `<name>.bak.<date>`.
+It asks for confirmation before starting and again before uninstalling anything, asks for your password and, if none is set, your git email, and reboots at the end. It runs from top to bottom with its lists at the top. Running it again is safe: it keeps themes and links that are already there, and renames anything a link replaces to `<name>.bak.<date>`.
 
 | Step | What it does |
 | --- | --- |

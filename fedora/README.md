@@ -14,7 +14,7 @@
 
 </div>
 
-My Fedora KDE Plasma desktop: [Karousel](https://github.com/peterfajdiga/karousel) for scrollable tiling with the same keys as my [niri setup](../arch/README.md), and the Dracula theme everywhere.
+My Fedora KDE Plasma desktop: [Karousel](https://github.com/peterfajdiga/karousel) for scrollable tiling, driven from the keyboard, and the Dracula theme everywhere.
 
 Tested on Fedora, Plasma 6.8.4 (Wayland), Karousel 0.19.
 
@@ -41,7 +41,7 @@ To get only the keybindings and tiling, without the rest, run [`apply.py`](./doc
 | [`fetch-themes.py`](./fetch-themes.py) | Downloads the themes — [docs/themes.md](./docs/themes.md) |
 | [`config`](./config) | Configs linked into `~/.config` |
 | [`konsole`](./konsole) | Konsole profile and colour scheme |
-| [`NiriRing`](./NiriRing) | Window decoration: a 1 px ring — [docs/window-border.md](./docs/window-border.md) |
+| [`FocusRing`](./FocusRing) | Window decoration: a 1 px ring — [docs/window-border.md](./docs/window-border.md) |
 | [`sddm`](./sddm) | Login screen fix — [docs/login-screen.md](./docs/login-screen.md) |
 | [`rename-desktop.sh`](./rename-desktop.sh) | Dialog behind `Ctrl+Shift+R` |
 

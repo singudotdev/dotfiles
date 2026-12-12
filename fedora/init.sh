@@ -345,7 +345,7 @@ fi
 # ============================================================
 # 13. Keys, desktops and tiling
 # ============================================================
-step "Setting up niri-like behaviour"
+step "Setting up keys, desktops and tiling"
 kde_set kwinrc Plugins kwin4_effect_geometry_changeEnabled true
 "$DOTFILES_DIR/apply.py" || fail "apply.py failed"
 ok "Keys and tiling set up"

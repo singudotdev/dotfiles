@@ -2,7 +2,7 @@
 
 # Keybindings
 
-The niri keys on KDE. This page is the overview; the list in [`apply.py`](../apply.py) is the source of truth.
+Keys for tiling, desktops and apps. This page is the overview; the list in [`apply.py`](../apply.py) is the source of truth.
 
 `Mod` is the Meta (Super) key.
 
@@ -61,11 +61,9 @@ The niri keys on KDE. This page is the overview; the list in [`apply.py`](../app
 | `Print` | Screenshot of a region |
 | `Ctrl+Print` / `Alt+Print` | Screenshot of everything / active window |
 
-## Differences from niri
+## Limitations
 
 - Karousel tiles on **one monitor at a time**.
 - Sending a column to another desktop does not follow it.
-- `Mod+-` / `Mod+=` step between widths instead of changing by 10 %.
-- System Monitor replaces `btm`, and KRunner replaces fuzzel.
-- Not ported: notification center (`Mod+N`), wallpaper picker (`Mod+Y`), floating/tiling focus switch (`Mod+Shift+V`), preset and reset window height, expand column, center visible columns, moving whole workspaces, `Mod` + mouse wheel, shortcut help, shortcut inhibit and `Ctrl` + volume keys.
+- `Mod+-` / `Mod+=` step between preset widths.
 - Symbol keys (`[` `]` `-` `=` `.`) can be awkward or unreachable on some keyboard layouts.

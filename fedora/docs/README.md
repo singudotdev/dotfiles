@@ -12,8 +12,8 @@ Everything for Fedora KDE, by topic. The code stays the source of truth for exac
 ## Desktop
 
 - [`apply.py`](./apply.md) — keys, virtual desktops, Karousel, animations and how to undo it.
-- [Keybindings](./keybindings.md) — the keys, and where they differ from niri.
-- [Window border](./window-border.md) — niri's focus ring on KWin.
+- [Keybindings](./keybindings.md) — the keys, and their limitations.
+- [Window border](./window-border.md) — a focus ring on KWin.
 
 ## Fixes
 
@@ -22,7 +22,7 @@ Everything for Fedora KDE, by topic. The code stays the source of truth for exac
 ## Conventions
 
 - Files shared with Arch live in [`common/`](../../common/README.md) and are linked from here.
-- Paths in these pages are relative to `fedora/`. The other distro in this repo is [Arch](../../arch/docs/README.md).
-- Configs are **linked** into the home directory, as on Arch, so editing a file under `~/.config` edits the repo. The full list is `DOTFILE_LINKS` in [`init.sh`](../init.sh).
+- Paths in these pages are relative to `fedora/`.
+- Configs are **linked** into the home directory, so editing a file under `~/.config` edits the repo. The full list is `DOTFILE_LINKS` in [`init.sh`](../init.sh).
 - [`config/`](../config) mirrors `~/.config`.
-- [`niri/local/binds.kdl`](../../arch/niri/local/binds.kdl) is the reference for keys: change both together.
+- [`apply.py`](../apply.py) is the source of truth for keys.

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Make KDE Plasma 6 + Karousel behave like my niri setup. See docs/apply.md.
+"""Set up KDE Plasma 6 + Karousel with my keys and behaviour. See docs/apply.md.
 
   ./apply.py            apply (takes a backup first)
   ./apply.py --restore  put the shortcuts back as they were in the first backup
@@ -10,7 +10,7 @@ from pathlib import Path
 import dbus
 
 HOME = Path.home()
-BACKUP = HOME / ".config/niri-binds-backup"
+BACKUP = HOME / ".config/kde-keys-backup"
 APPS = HOME / ".local/share/applications"
 
 bus = dbus.SessionBus()
@@ -84,7 +84,7 @@ karousel("window-height-increase-down", "Meta+Shift+=")
 karousel("column-toggle-stacked", "Meta+W")
 karousel("window-toggle-floating", "Meta+Shift+Q")
 karousel("grid-scroll-focused", "Meta+C")
-karousel("screen-switch", "Meta+Ctrl+Return")  # not in niri: brings the tiling grid to this monitor
+karousel("screen-switch", "Meta+Ctrl+Return")  # brings the tiling grid to this monitor
 kwin("Window Maximize", "Meta+F")
 kwin("Window Fullscreen", "Meta+Shift+F")
 kwin("Window Close", "Meta+Q", "Alt+F4")
@@ -180,14 +180,14 @@ def setup_launchers():
     for ident, name, command, keys in LAUNCHERS:
         if not find(command.split()[0]):
             print(f"WARNING: {name} ({', '.join(keys)}) is bound, but {command.split()[0]} is not installed")
-        desktop = f"net.local.niri-{ident}.desktop"
+        desktop = f"net.local.dotfiles-{ident}.desktop"
         (APPS / desktop).write_text(
             f"[Desktop Entry]\nType=Application\nName={name}\nExec={command}\n"
             "NoDisplay=true\nStartupNotify=false\nX-KDE-GlobalAccel-CommandShortcut=true\n")
         bind(desktop, "_launch", *keys)
     subprocess.run(["kbuildsycoca6"], check=True, capture_output=True)
     for ident, name, _, _ in LAUNCHERS:
-        register([f"net.local.niri-{ident}.desktop", "_launch", name, name])
+        register([f"net.local.dotfiles-{ident}.desktop", "_launch", name, name])
 
 
 def register(action):
@@ -212,30 +212,31 @@ def setup_desktops():
 
 
 def patch_karousel():
-    """New windows take half the screen, like niri's default-column-width.
+    """New windows take half the screen.
 
     Karousel has no option for this, so add one line to its installed script.
     """
     main_js = HOME / ".local/share/kwin/scripts/karousel/contents/code/main.js"
-    marker = "// niri-default-width"
+    marker = "// half-width-default"
     anchor = "            const window = new Window(client, column);\n"
     code = main_js.read_text() if main_js.is_file() else ""
-    if marker in code:
+    statement = ("column.setWidth(Math.floor((grid.desktop.tilingArea.width + grid.config.gapsInnerHorizontal) * 0.5"
+                 " - grid.config.gapsInnerHorizontal), true);")
+    if statement in code:  # already patched
         return
     if code.count(anchor) != 1:
         print("WARNING: could not patch Karousel, new windows keep their own width")
         return
-    line = ("            column.setWidth(Math.floor((grid.desktop.tilingArea.width + grid.config.gapsInnerHorizontal) * 0.5"
-            f" - grid.config.gapsInnerHorizontal), true); {marker}\n")
+    line = f"            {statement} {marker}\n"
     main_js.write_text(code.replace(anchor, anchor + line))
     print("Karousel patched: log out and back in to load it")
 
 
 def setup_decoration():
-    """niri's ring around windows: an Aurorae theme that is only a 1 px border."""
-    shutil.copytree(Path(__file__).resolve().parent / "NiriRing",
-                    HOME / ".local/share/aurorae/themes/NiriRing", dirs_exist_ok=True)
-    options = {"library": "org.kde.kwin.aurorae.v2", "theme": "__aurorae__svg__NiriRing",
+    """A focus ring around windows: an Aurorae theme that is only a 1 px border."""
+    shutil.copytree(Path(__file__).resolve().parent / "FocusRing",
+                    HOME / ".local/share/aurorae/themes/FocusRing", dirs_exist_ok=True)
+    options = {"library": "org.kde.kwin.aurorae.v2", "theme": "__aurorae__svg__FocusRing",
                "BorderSize": "Normal", "BorderSizeAuto": "false"}
     for key, value in options.items():
         subprocess.run(["kwriteconfig6", "--file", "kwinrc", "--group", "org.kde.kdecoration2", "--key", key, value], check=True)

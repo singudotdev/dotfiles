@@ -2,7 +2,7 @@
 [general]
 live_config_reload = true
 
-# Font Configuration (same family as fuzzel; Nerd glyphs for starship)
+# Font Configuration (Nerd glyphs for starship)
 [font]
 normal = { family = "Hack Nerd Font" }
 size = 12
