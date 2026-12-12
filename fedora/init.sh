@@ -5,13 +5,12 @@ set -euo pipefail
 # Fedora KDE Setup Script
 # ============================================================
 # Turns a fresh Fedora KDE install into a copy of my desktop. Run it as your
-# normal user, inside a Plasma session. See docs/init.md.
+# normal user, inside a Plasma session. Safe to run again.
 
-KDE_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-STAMP="$(date +%Y%m%d-%H%M%S)"
+echo "=== Fedora KDE Setup Script ==="
 
 # ============================================================
-# Configuration - edit these to change what gets installed
+# Configuration - edit these to change what gets installed/linked
 # ============================================================
 
 PACKAGES=(
@@ -41,12 +40,14 @@ REMOVE_PACKAGES=(
     'libreoffice-*'
 )
 
-FLATHUB_APPS=(
+# Flatpak applications (Flathub app IDs)
+FLATPAKS=(
     com.protonvpn.www me.proton.Mail me.proton.Pass
     org.onlyoffice.desktopeditors
     com.stremio.Stremio com.vysp3r.ProtonPlus
 )
 
+# Flatpak applications from Fedora's own remote
 FEDORA_FLATPAKS=(
     org.gimp.GIMP
 )
@@ -65,65 +66,40 @@ DOTFILE_LINKS=(
     "konsole/Dracula.colorscheme:.local/share/konsole/Dracula.colorscheme"
 )
 
+GIT_NAME="singudotdev"   # the email is asked for, if none is set
+
 # ============================================================
-# Steps
+# Pre-flight checks
 # ============================================================
+if [[ $EUID -eq 0 ]]; then
+    echo "ERROR: Do not run this script as root. Run as your normal user."
+    exit 1
+fi
 
-step() { printf '\n=== %s ===\n' "$1"; }
+if ! grep -q '^ID=fedora$' /etc/os-release; then
+    echo "ERROR: This script is intended for Fedora only."
+    exit 1
+fi
 
-preflight() {
-    [ "$EUID" -ne 0 ] || { echo "Run this as your normal user, not root."; exit 1; }
-    grep -q '^ID=fedora$' /etc/os-release || { echo "This script is for Fedora only."; exit 1; }
-    [[ "${XDG_CURRENT_DESKTOP:-}" == *KDE* ]] || { echo "Run this inside a Plasma session."; exit 1; }
-    sudo -v
-}
+if [[ "${XDG_CURRENT_DESKTOP:-}" != *KDE* ]]; then
+    echo "ERROR: Run this inside a Plasma session."
+    exit 1
+fi
 
-add_repos() {
-    local release
-    release="$(rpm -E %fedora)"
-    if ! rpm -q rpmfusion-free-release rpmfusion-nonfree-release >/dev/null 2>&1; then
-        sudo dnf install -y \
-            "https://mirrors.rpmfusion.org/free/fedora/rpmfusion-free-release-${release}.noarch.rpm" \
-            "https://mirrors.rpmfusion.org/nonfree/fedora/rpmfusion-nonfree-release-${release}.noarch.rpm"
-    fi
-    [ -f /etc/yum.repos.d/brave-browser.repo ] ||
-        sudo dnf config-manager addrepo --from-repofile=https://brave-browser-rpm-release.s3.brave.com/brave-browser.repo
-    [ -f /etc/yum.repos.d/gh-cli.repo ] ||
-        sudo dnf config-manager addrepo --from-repofile=https://cli.github.com/packages/rpm/gh-cli.repo
-}
+read -rp "This script will install and remove packages, change the look and login screen, link dotfiles and reboot. Continue? (y/n): " confirm
+[[ "$confirm" =~ ^[yY]$ ]] || { echo "Cancelled."; exit 0; }
 
-install_packages() {
-    sudo dnf install -y "${PACKAGES[@]}" "${RPMFUSION_PACKAGES[@]}"
-}
+# ============================================================
+# Helpers
+# ============================================================
+log()  { echo -e "\033[1;34m[INFO]\033[0m  $*"; }
+ok()   { echo -e "\033[1;32m[OK]\033[0m    $*"; }
+warn() { echo -e "\033[1;33m[WARN]\033[0m  $*"; }
+fail() { echo -e "\033[1;31m[ERR]\033[0m   $*" >&2; exit 1; }
+step() { echo ""; log "── $1 ──"; }
 
-remove_packages() {
-    local installed
-    mapfile -t installed < <(rpm -qa --qf '%{NAME}\n' "${REMOVE_PACKAGES[@]}")
-    # no -y: dnf shows everything it is about to remove and asks first
-    [ "${#installed[@]}" -eq 0 ] || sudo dnf remove "${installed[@]}" || echo "Nothing removed."
-}
-
-install_flatpaks() {
-    sudo flatpak remote-add --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
-    sudo flatpak install -y --noninteractive flathub "${FLATHUB_APPS[@]}"
-    sudo flatpak install -y --noninteractive fedora "${FEDORA_FLATPAKS[@]}"
-}
-
-# Zed, starship, Claude Code and the font are not packaged by Fedora
-install_extras() {
-    command -v claude >/dev/null || [ -x "$HOME/.local/bin/claude" ] ||
-        curl -fsSL https://claude.ai/install.sh | bash
-    [ -x "$HOME/.local/zed.app/bin/zed" ] || curl -fsSL https://zed.dev/install.sh | sh
-    command -v starship >/dev/null || curl -fsSL https://starship.rs/install.sh | sh -s -- --yes
-    if ! fc-list | grep -q 'Hack Nerd Font'; then
-        local zip
-        zip="$(mktemp --suffix=.zip)"
-        curl -fsSL -o "$zip" https://github.com/ryanoasis/nerd-fonts/releases/latest/download/Hack.zip
-        mkdir -p "$HOME/.local/share/fonts/HackNerdFont"
-        unzip -oq "$zip" -d "$HOME/.local/share/fonts/HackNerdFont"
-        fc-cache -f
-    fi
-}
+# kde_set FILE GROUP KEY VALUE
+kde_set() { kwriteconfig6 --file "$1" --group "$2" --key "$3" "$4"; }
 
 # copy_new SOURCE TARGET: copy a directory, unless it is already there
 copy_new() {
@@ -132,111 +108,223 @@ copy_new() {
     cp -a "$1" "$2"
 }
 
-# install_themes DIRECTORY: everything that goes into the home directory
-install_themes() {
-    local from="$1" share="$HOME/.local/share"
-    mkdir -p "$share/color-schemes"
-    cp "$from"/colors/*.colors "$share/color-schemes/"
-    copy_new "$from/plasma/Dracula" "$share/plasma/desktoptheme/Dracula"
-    copy_new "$from/lookandfeel/Dracula" "$share/plasma/look-and-feel/Dracula"
-    copy_new "$from/icons/dracula-icons-circle" "$share/icons/dracula-icons-circle"
-    copy_new "$from/cursors/Dracula-cursors" "$HOME/.icons/Dracula-cursors"
-    copy_new "$from/geometry/kwin4_effect_geometry_change" "$share/kwin/effects/kwin4_effect_geometry_change"
-    copy_new "$from/karousel/karousel" "$share/kwin/scripts/karousel"
-}
-
-# install_login_screen DIRECTORY
-install_login_screen() {
-    local theme=/usr/share/sddm/themes/Dracula-Plasma6
-    [ -d "$theme" ] || sudo cp -r --no-preserve=ownership "$1/sddm/Dracula-Plasma6" "$theme"
-    # Plasma 6.8 removed a component the theme uses (see docs/login-screen.md)
-    sudo install -m 644 "$KDE_DIR/sddm/VirtualKeyboardLoader.qml" "$theme/components/"
-    printf '[General]\nshowClock=true\ntype=image\n' | sudo tee "$theme/theme.conf.user" >/dev/null
-    sudo mkdir -p /etc/sddm.conf.d
-    sudo kwriteconfig6 --file /etc/sddm.conf.d/kde_settings.conf --group Theme --key Current Dracula-Plasma6
-    # newer Fedora releases use another login manager by default
-    sudo systemctl enable --force sddm.service
-}
-
 # link_replace SOURCE TARGET: symlink it, keeping a backup of what was there
 link_replace() {
-    local source="$1" target="$2" backup
+    local source="$1" target="$2"
+
     [ "$(readlink -f "$target")" = "$(readlink -f "$source")" ] && return 0
+
     if [ -e "$target" ] || [ -L "$target" ]; then
-        backup="$HOME/.config/kde-init-backup-$STAMP/${target#"$HOME"/}"
-        mkdir -p "$(dirname "$backup")"
-        mv "$target" "$backup"
+        mv "$target" "${target}.bak.$(date +%Y%m%d_%H%M%S)"
+        log "Backed up existing $target"
     fi
+
     mkdir -p "$(dirname "$target")"
     ln -s "$source" "$target"
+    ok "Linked $target -> $source"
 }
 
-link_dotfiles() {
-    local entry source_path target_path
-    # fish keeps its universal variables next to its config: take them along
-    local variables="$HOME/.config/fish/fish_variables"
-    if [ -f "$variables" ] && [ ! -e "$KDE_DIR/config/fish/fish_variables" ]; then
-        cp "$variables" "$KDE_DIR/config/fish/"
+USER_HOME="$HOME"
+DOTFILES_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+SHARE="${USER_HOME}/.local/share"
+
+# downloads go here, removed even if a step fails
+TMPDIR="$(mktemp -d)"
+export TMPDIR
+trap 'rm -rf "$TMPDIR"' EXIT
+
+sudo -v
+
+# ============================================================
+# 1. Repositories
+# ============================================================
+step "Adding repositories"
+FEDORA_RELEASE="$(rpm -E %fedora)"
+if ! rpm -q rpmfusion-free-release rpmfusion-nonfree-release >/dev/null 2>&1; then
+    sudo dnf install -y \
+        "https://mirrors.rpmfusion.org/free/fedora/rpmfusion-free-release-${FEDORA_RELEASE}.noarch.rpm" \
+        "https://mirrors.rpmfusion.org/nonfree/fedora/rpmfusion-nonfree-release-${FEDORA_RELEASE}.noarch.rpm" \
+        || fail "Could not add RPM Fusion"
+fi
+if [ ! -f /etc/yum.repos.d/brave-browser.repo ]; then
+    sudo dnf config-manager addrepo --from-repofile=https://brave-browser-rpm-release.s3.brave.com/brave-browser.repo \
+        || fail "Could not add Brave's repository"
+fi
+if [ ! -f /etc/yum.repos.d/gh-cli.repo ]; then
+    sudo dnf config-manager addrepo --from-repofile=https://cli.github.com/packages/rpm/gh-cli.repo \
+        || fail "Could not add GitHub CLI's repository"
+fi
+ok "Repositories added"
+
+# ============================================================
+# 2. Package install
+# ============================================================
+step "Installing packages"
+sudo dnf install -y "${PACKAGES[@]}" "${RPMFUSION_PACKAGES[@]}" || fail "Package installation failed"
+ok "Packages installed"
+
+# ============================================================
+# 3. Remove unwanted packages
+# ============================================================
+step "Removing unwanted packages"
+mapfile -t installed < <(rpm -qa --qf '%{NAME}\n' "${REMOVE_PACKAGES[@]}")
+if [ "${#installed[@]}" -gt 0 ]; then
+    # no -y: dnf shows everything it is about to remove and asks first
+    sudo dnf remove "${installed[@]}" || warn "Nothing removed"
+else
+    ok "No unwanted packages installed"
+fi
+
+# ============================================================
+# 4. Flatpaks
+# ============================================================
+step "Installing Flatpak applications"
+sudo flatpak remote-add --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
+sudo flatpak install -y --noninteractive flathub "${FLATPAKS[@]}" || warn "Failed to install some Flathub apps"
+sudo flatpak install -y --noninteractive fedora "${FEDORA_FLATPAKS[@]}" || warn "Failed to install some Fedora flatpaks"
+ok "Flatpaks processed"
+
+# ============================================================
+# 5. Claude Code, Zed, Starship and font (not packaged by Fedora)
+# ============================================================
+step "Installing Claude Code"
+if command -v claude >/dev/null || [ -x "${USER_HOME}/.local/bin/claude" ]; then
+    log "Claude Code already installed, skipping"
+else
+    curl -fsSL https://claude.ai/install.sh | bash || warn "Claude Code install failed"
+fi
+
+step "Installing Zed"
+if [ -x "${USER_HOME}/.local/zed.app/bin/zed" ]; then
+    log "Zed already installed, skipping"
+else
+    curl -fsSL https://zed.dev/install.sh | sh || warn "Zed install failed"
+fi
+
+step "Installing Starship"
+if command -v starship >/dev/null; then
+    log "Starship already installed, skipping"
+else
+    curl -fsSL https://starship.rs/install.sh | sh -s -- --yes || warn "Starship install failed"
+fi
+
+step "Installing Hack Nerd Font"
+if fc-list | grep -q 'Hack Nerd Font'; then
+    log "Hack Nerd Font already installed, skipping"
+else
+    font_zip="$(mktemp --suffix=.zip)"
+    if curl -fsSL -o "$font_zip" https://github.com/ryanoasis/nerd-fonts/releases/latest/download/Hack.zip; then
+        mkdir -p "$SHARE/fonts/HackNerdFont"
+        unzip -oq "$font_zip" -d "$SHARE/fonts/HackNerdFont"
+        fc-cache -f
+        ok "Font installed"
+    else
+        warn "Font download failed"
     fi
-    for entry in "${DOTFILE_LINKS[@]}"; do
-        IFS=':' read -r source_path target_path <<< "$entry"
-        link_replace "$KDE_DIR/$source_path" "$HOME/$target_path"
-    done
-}
+fi
 
-kde_set() { # FILE GROUP KEY VALUE
-    kwriteconfig6 --file "$1" --group "$2" --key "$3" "$4"
-}
+# ============================================================
+# 6. Themes and KWin add-ons (KDE Store)
+# ============================================================
+step "Installing themes"
+downloads="$(mktemp -d)"
+python3 -I "$DOTFILES_DIR/fetch-themes.py" "$downloads" \
+    || fail "Some downloads failed, see above. Fix fetch-themes.py and run again."
 
-apply_look() {
-    plasma-apply-lookandfeel --apply Dracula
-    # the global theme asks for things I do not use (Kvantum, candy icons)
-    kde_set kdeglobals KDE widgetStyle Breeze
-    plasma-apply-colorscheme DraculaPurple
-    plasma-apply-desktoptheme Dracula
-    plasma-apply-cursortheme Dracula-cursors
-    /usr/libexec/plasma-changeicons dracula-icons-circle
-    kde_set ksplashrc KSplash Theme Dracula
-    plasma-apply-wallpaperimage /usr/share/wallpapers/Mountain/
-}
+mkdir -p "$SHARE/color-schemes"
+cp "$downloads"/colors/*.colors "$SHARE/color-schemes/"
+copy_new "$downloads/plasma/Dracula" "$SHARE/plasma/desktoptheme/Dracula"
+copy_new "$downloads/lookandfeel/Dracula" "$SHARE/plasma/look-and-feel/Dracula"
+copy_new "$downloads/icons/dracula-icons-circle" "$SHARE/icons/dracula-icons-circle"
+copy_new "$downloads/cursors/Dracula-cursors" "${USER_HOME}/.icons/Dracula-cursors"
+copy_new "$downloads/geometry/kwin4_effect_geometry_change" "$SHARE/kwin/effects/kwin4_effect_geometry_change"
+copy_new "$downloads/karousel/karousel" "$SHARE/kwin/scripts/karousel"
+ok "Themes installed"
 
-# KWin saves this per device, so it works with any touchpad
-natural_scrolling() {
-    local device
-    for device in $(busctl --user tree --list org.kde.KWin | grep '/InputDevice/event'); do
-        [ "$(busctl --user get-property org.kde.KWin "$device" org.kde.KWin.InputDevice touchpad)" = "b true" ] ||
-            continue
-        busctl --user set-property org.kde.KWin "$device" org.kde.KWin.InputDevice naturalScroll b true
-    done
-}
+# ============================================================
+# 7. Login screen
+# ============================================================
+step "Configuring the login screen"
+SDDM_THEME=/usr/share/sddm/themes/Dracula-Plasma6
+[ -d "$SDDM_THEME" ] || sudo cp -r --no-preserve=ownership "$downloads/sddm/Dracula-Plasma6" "$SDDM_THEME"
+# Plasma 6.8 removed a component the theme uses (see docs/login-screen.md)
+sudo install -m 644 "$DOTFILES_DIR/sddm/VirtualKeyboardLoader.qml" "$SDDM_THEME/components/"
+printf '[General]\nshowClock=true\ntype=image\n' | sudo tee "$SDDM_THEME/theme.conf.user" >/dev/null
+sudo mkdir -p /etc/sddm.conf.d
+sudo kwriteconfig6 --file /etc/sddm.conf.d/kde_settings.conf --group Theme --key Current Dracula-Plasma6
+# newer Fedora releases use another login manager by default
+sudo systemctl enable --force sddm.service
+ok "Login screen configured"
 
-setup_git() {
-    local email
-    git config --global user.name >/dev/null || git config --global user.name singudotdev
-    git config --global user.email >/dev/null && return 0
-    read -rp "Email for git commits (empty to skip): " email
-    [ -z "$email" ] || git config --global user.email "$email"
-}
+# ============================================================
+# 8. Dotfile symlinks
+# ============================================================
+step "Linking dotfiles"
+# fish keeps its universal variables next to its config: take them along
+if [ -f "${USER_HOME}/.config/fish/fish_variables" ] && [ ! -e "$DOTFILES_DIR/config/fish/fish_variables" ]; then
+    cp "${USER_HOME}/.config/fish/fish_variables" "$DOTFILES_DIR/config/fish/"
+fi
 
-apply_settings() {
-    kde_set konsolerc "Desktop Entry" DefaultProfile Dracula.profile
-    kde_set kdeglobals "KFileDialog Settings" "Show hidden files" true
-    kde_set kdeglobals General BrowserApplication brave-origin.desktop
-    xdg-settings set default-web-browser brave-origin.desktop
-    kde_set kiorc Confirmations ConfirmDelete false
-    natural_scrolling
-    setup_git
-    [ "$(getent passwd "$USER" | cut -d: -f7)" = /usr/bin/fish ] || sudo usermod -s /usr/bin/fish "$USER"
-}
+for entry in "${DOTFILE_LINKS[@]}"; do
+    IFS=':' read -r source_path target_path <<< "$entry"
+    link_replace "${DOTFILES_DIR}/${source_path}" "${USER_HOME}/${target_path}"
+done
 
+# ============================================================
+# 9. Look
+# ============================================================
+step "Applying the Dracula look"
+plasma-apply-lookandfeel --apply Dracula
+# the global theme asks for things I do not use (Kvantum, candy icons)
+kde_set kdeglobals KDE widgetStyle Breeze
+plasma-apply-colorscheme DraculaPurple
+plasma-apply-desktoptheme Dracula
+plasma-apply-cursortheme Dracula-cursors
+/usr/libexec/plasma-changeicons dracula-icons-circle
+kde_set ksplashrc KSplash Theme Dracula
+plasma-apply-wallpaperimage /usr/share/wallpapers/Mountain/
+ok "Look applied"
+
+# ============================================================
+# 10. Settings
+# ============================================================
+step "Applying settings"
+kde_set konsolerc "Desktop Entry" DefaultProfile Dracula.profile
+kde_set kdeglobals "KFileDialog Settings" "Show hidden files" true
+kde_set kdeglobals General BrowserApplication brave-origin.desktop
+xdg-settings set default-web-browser brave-origin.desktop
+kde_set kiorc Confirmations ConfirmDelete false
+
+# natural scrolling: KWin saves it per device, so it works with any touchpad
+for device in $(busctl --user tree --list org.kde.KWin | grep '/InputDevice/event'); do
+    [ "$(busctl --user get-property org.kde.KWin "$device" org.kde.KWin.InputDevice touchpad)" = "b true" ] || continue
+    busctl --user set-property org.kde.KWin "$device" org.kde.KWin.InputDevice naturalScroll b true
+done
+
+[ "$(getent passwd "$USER" | cut -d: -f7)" = /usr/bin/fish ] || sudo usermod -s /usr/bin/fish "$USER"
+ok "Settings applied"
+
+# ============================================================
+# 11. Git config
+# ============================================================
+step "Configuring Git"
+git config --global user.name >/dev/null || git config --global user.name "$GIT_NAME"
+if ! git config --global user.email >/dev/null; then
+    read -rp "Email for git commits (empty to skip): " git_email || git_email=""
+    [ -z "$git_email" ] || git config --global user.email "$git_email"
+fi
+ok "Git configured"
+
+# ============================================================
+# 12. Brave
+# ============================================================
+step "Configuring Brave"
 # Dracula theme, and the system's window frame so Brave gets the border.
 # Brave installs the theme by itself the next time it starts.
-setup_brave() {
-    if pgrep -f /opt/brave.com/brave-origin/brave >/dev/null; then
-        echo "Brave is open, skipped. Close it and run: bash -c 'source $KDE_DIR/init.sh && setup_brave'"
-        return 0
-    fi
-    python3 -I - "$HOME/.config/BraveSoftware/Brave-Origin" <<'PYTHON'
+if pgrep -f /opt/brave.com/brave-origin/brave >/dev/null; then
+    warn "Brave is open, skipped. Close it and run this script again."
+else
+    python3 -I - "${USER_HOME}/.config/BraveSoftware/Brave-Origin" <<'PYTHON'
 import json, sys
 from pathlib import Path
 
@@ -251,46 +339,25 @@ data = json.loads(preferences.read_text()) if preferences.exists() else {}
 data.setdefault("browser", {})["custom_chrome_frame"] = False  # "Use system title bar and borders"
 preferences.write_text(json.dumps(data))
 PYTHON
-}
+    ok "Brave configured"
+fi
 
-apply_niri_behaviour() {
-    kde_set kwinrc Plugins kwin4_effect_geometry_changeEnabled true
-    "$KDE_DIR/apply.py"
-}
+# ============================================================
+# 13. Keys, desktops and tiling
+# ============================================================
+step "Setting up niri-like behaviour"
+kde_set kwinrc Plugins kwin4_effect_geometry_changeEnabled true
+"$DOTFILES_DIR/apply.py" || fail "apply.py failed"
+ok "Keys and tiling set up"
 
-main() {
-    preflight
-    # downloads go here, removed even if a step fails
-    TMPDIR="$(mktemp -d)"
-    export TMPDIR
-    trap 'rm -rf "$TMPDIR"' EXIT
-    step "Repositories";   add_repos
-    step "Packages";       install_packages
-    step "Removing apps";  remove_packages
-    step "Flatpak apps";   install_flatpaks
-    step "Outside dnf";    install_extras
+# ============================================================
+# Done
+# ============================================================
+echo ""
+ok "Setup complete!"
+log "After rebooting, sign in: claude, gh auth login, Zed (Copilot), Proton apps, Steam."
 
-    step "Themes"
-    local downloads
-    downloads="$(mktemp -d)"
-    python3 -I "$KDE_DIR/fetch-themes.py" "$downloads" ||
-        { echo "Some downloads failed, see above. Fix fetch-themes.py and run again."; exit 1; }
-    install_themes "$downloads"
-    install_login_screen "$downloads"
-
-    step "Linking dotfiles"; link_dotfiles
-    step "Look";           apply_look
-    step "Settings";       apply_settings
-    step "Brave";          setup_brave
-    step "Keys, desktops and tiling"; apply_niri_behaviour
-
-    cat <<'MANUAL'
-
-Done. Still to do by hand:
-  1. Reboot
-  2. Sign in: gh auth login, Zed (Copilot), Proton apps, Steam
-MANUAL
-}
-
-# can be sourced to run single steps
-[[ "${BASH_SOURCE[0]}" != "$0" ]] || main "$@"
+echo ""
+warn "Rebooting in 5 seconds... (Ctrl+C to cancel)"
+sleep 5
+sudo reboot
