@@ -23,6 +23,7 @@ Tested on Fedora, Plasma 6.8.4 (Wayland), Karousel 0.19.
 On a fresh install, update the system and reboot first. Then, inside a Plasma session and as your normal user:
 
 ```sh
+sudo dnf install git   # not included in Fedora KDE
 git clone https://github.com/singudotdev/dotfiles.git
 ./dotfiles/fedora/init.sh
 ```

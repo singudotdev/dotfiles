@@ -36,6 +36,7 @@ Both scripts change the whole system, so read the setup page linked above first.
 **Arch**, on a fresh `archinstall` with niri:
 
 ```bash
+sudo pacman -S git
 git clone https://github.com/singudotdev/dotfiles.git
 ./dotfiles/arch/init.sh
 ```
@@ -43,6 +44,7 @@ git clone https://github.com/singudotdev/dotfiles.git
 **Fedora KDE**, on a fresh install, inside a Plasma session:
 
 ```bash
+sudo dnf install git
 git clone https://github.com/singudotdev/dotfiles.git
 ./dotfiles/fedora/init.sh
 ```

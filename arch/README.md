@@ -43,6 +43,7 @@ My Arch Linux desktop, running [niri](https://github.com/YaLTeR/niri) as the Way
 ## Quick start
 
 ```bash
+sudo pacman -S git   # not included in a fresh install
 git clone https://github.com/singudotdev/dotfiles.git
 cd dotfiles/arch
 
