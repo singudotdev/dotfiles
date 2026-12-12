@@ -210,7 +210,28 @@ def setup_desktops():
     props.Set(iface, "rows", dbus.UInt32(props.Get(iface, "count"), variant_level=1))
 
 
+def patch_karousel():
+    """New windows take half the screen, like niri's default-column-width.
+
+    Karousel has no option for this, so add one line to its installed script.
+    """
+    main_js = HOME / ".local/share/kwin/scripts/karousel/contents/code/main.js"
+    marker = "// niri-default-width"
+    anchor = "            const window = new Window(client, column);\n"
+    code = main_js.read_text() if main_js.is_file() else ""
+    if marker in code:
+        return
+    if code.count(anchor) != 1:
+        print("WARNING: could not patch Karousel, new windows keep their own width")
+        return
+    line = ("            column.setWidth(Math.floor((grid.desktop.tilingArea.width + grid.config.gapsInnerHorizontal) * 0.5"
+            f" - grid.config.gapsInnerHorizontal), true); {marker}\n")
+    main_js.write_text(code.replace(anchor, anchor + line))
+    print("Karousel patched: log out and back in to load it")
+
+
 def setup_karousel():
+    patch_karousel()
     subprocess.run(["kwriteconfig6", "--file", "kwinrc", "--group", "Plugins", "--key", "karouselEnabled", "true"], check=True)
     options = {"presetWidths": "33.333%, 50%, 66.667%"}
     for side in ("OuterTop", "OuterBottom", "OuterLeft", "OuterRight", "InnerHorizontal", "InnerVertical"):

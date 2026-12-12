@@ -76,7 +76,7 @@ Reinstalling or updating the theme may remove the file. Other themes fail with t
 
 - **Shortcuts:** takes over the keys below from any other KDE action, and clears every Karousel shortcut that is not listed.
 - **Virtual desktops:** adds desktops up to 9, stacked vertically like niri workspaces.
-- **Karousel:** enables it, sets 8 px gaps and column widths of ⅓, ½ and ⅔.
+- **Karousel:** enables it, sets 8 px gaps and column widths of ⅓, ½ and ⅔. It also patches the installed script so that new windows take half the screen, like niri. Log out and back in after the first run, because KWin keeps the old script in memory. Updating Karousel removes the patch: run `apply.py` again.
 - **Launchers:** creates `~/.local/share/applications/net.local.niri-*.desktop`.
 
 ## Keys
