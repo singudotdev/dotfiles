@@ -248,6 +248,8 @@ def setup_karousel():
     options = {"presetWidths": "33.333%, 50%, 66.667%"}
     for side in ("OuterTop", "OuterBottom", "OuterLeft", "OuterRight", "InnerHorizontal", "InnerVertical"):
         options["gaps" + side] = "8"
+    # With less room than this Plasma docks the floating panel, losing its rounded corners
+    options["gapsOuterBottom"] = "18"
     for key, value in options.items():
         subprocess.run(["kwriteconfig6", "--file", "kwinrc", "--group", "Script-karousel", "--key", key, value], check=True)
     subprocess.run([QDBUS, "org.kde.KWin", "/Scripting", "org.kde.kwin.Scripting.unloadScript", "karousel"], check=True, capture_output=True)

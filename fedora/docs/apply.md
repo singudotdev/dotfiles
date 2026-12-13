@@ -28,7 +28,7 @@ Running it again is safe. It ends with `N/N actions assigned`; anything that cou
 
 - **Shortcuts:** takes over [these keys](./keybindings.md) from any other KDE action, and clears every Karousel shortcut that is not listed.
 - **Virtual desktops:** adds desktops up to 9, stacked vertically.
-- **Karousel:** enables it, sets 8 px gaps and column widths of ⅓, ½ and ⅔. It also patches the installed script so that new windows take half the screen. Log out and back in after the first run, because KWin keeps the old script in memory. Updating Karousel removes the patch: run `apply.py` again.
+- **Karousel:** enables it, sets 8 px gaps (18 px at the bottom, so the floating panel keeps its rounded corners) and column widths of ⅓, ½ and ⅔. It also patches the installed script so that new windows take half the screen. Log out and back in after the first run, because KWin keeps the old script in memory. Updating Karousel removes the patch: run `apply.py` again.
 - **Window decoration:** replaces yours with [`FocusRing`](./window-border.md).
 - **Launchers:** creates `~/.local/share/applications/net.local.dotfiles-*.desktop`.
 
