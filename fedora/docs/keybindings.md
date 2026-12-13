@@ -25,7 +25,7 @@ Keys for tiling, desktops and apps. This page is the overview; the list in [`app
 | `Mod+C` | Center focused window |
 | `Mod+R` | Cycle column width |
 | `Mod+-` / `Mod+=` | Narrower / wider column |
-| `Mod+Shift+=` | Taller window |
+| `Mod+Shift+=` | Taller window (KWin's zoom is turned off, it would take this key) |
 
 ## Desktops and monitors
 

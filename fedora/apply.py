@@ -20,7 +20,7 @@ MODS = {"Shift": 0x02000000, "Ctrl": 0x04000000, "Alt": 0x08000000, "Meta": 0x10
 NAMED = {"Tab": 0x01000001, "Return": 0x01000004, "Del": 0x01000007, "Print": 0x01000009,
          "Home": 0x01000010, "End": 0x01000011, "Left": 0x01000012, "Up": 0x01000013,
          "Right": 0x01000014, "Down": 0x01000015, "PgUp": 0x01000016, "PgDown": 0x01000017,
-         "Space": 0x20, "F4": 0x01000033}
+         "Space": 0x20, "Plus": 0x2b, "F4": 0x01000033}
 
 
 def code(seq):
@@ -80,7 +80,9 @@ karousel("window-move-right", "Meta+]", "Meta+.")
 karousel("cycle-preset-widths", "Meta+R")
 karousel("column-width-decrease", "Meta+-")
 karousel("column-width-increase", "Meta+=")
-karousel("window-height-increase-down", "Meta+Shift+=")
+# Shift and = arrive as "+", which zoom would take: it is turned off and unbound
+karousel("window-height-increase-down", "Meta+Shift+=", "Meta+Plus")
+bind("kwin", "view_zoom_in")
 karousel("column-toggle-stacked", "Meta+W")
 karousel("window-toggle-floating", "Meta+Shift+Q")
 karousel("grid-scroll-focused", "Meta+C")
@@ -245,6 +247,8 @@ def setup_decoration():
 def setup_karousel():
     patch_karousel()
     subprocess.run(["kwriteconfig6", "--file", "kwinrc", "--group", "Plugins", "--key", "karouselEnabled", "true"], check=True)
+    subprocess.run(["kwriteconfig6", "--file", "kwinrc", "--group", "Plugins", "--key", "zoomEnabled", "false"], check=True)
+    subprocess.run([QDBUS, "org.kde.KWin", "/Effects", "org.kde.kwin.Effects.unloadEffect", "zoom"], check=True, capture_output=True)
     options = {"presetWidths": "33.333%, 50%, 66.667%"}
     for side in ("OuterTop", "OuterBottom", "OuterLeft", "OuterRight", "InnerHorizontal", "InnerVertical"):
         options["gaps" + side] = "8"
