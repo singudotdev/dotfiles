@@ -70,7 +70,7 @@ relink() {
         [[ "$relative" != arch/* && -e "$repo/arch/$relative" ]] || continue
         ln -sfn "$repo/arch/$relative" "$link"
         log "Relinked $link"
-    done < <(find "${places[@]}" -maxdepth 3 -type l -print0)
+    done < <(find -H "${places[@]}" -maxdepth 3 -type l -print0)
 }
 
 main() {
