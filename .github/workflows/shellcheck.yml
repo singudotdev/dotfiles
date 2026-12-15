@@ -19,7 +19,7 @@ jobs:
       - name: Lint shell scripts
         run: |
           shellcheck --version
-          shellcheck arch/init.sh arch/migrate.sh arch/scripts/*.sh fedora/init.sh fedora/rename-desktop.sh
+          shellcheck arch/init.sh arch/scripts/*.sh fedora/init.sh fedora/rename-desktop.sh
       - name: Check Python syntax
         run: python3 -m py_compile fedora/*.py
       - name: Check for broken links

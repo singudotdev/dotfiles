@@ -7,7 +7,6 @@ Everything for Arch, by topic. Each page covers one script or one part of the de
 ## Install
 
 - [`init.sh`](./init.md) — one-time bootstrap after a fresh archinstall: packages, configs, system tweaks, reboot.
-- [`migrate.sh`](./migrate.md) — updates a clone made before everything moved into `arch/`.
 - [`btrfs-optimize`](./btrfs-optimize.md) — compression, scrub, snapper and boot-menu snapshots on a btrfs root (run once after `init.sh`).
 - [`mount-disk`](./mount-disk.md) — adds a storage device to `/etc/fstab` and links its folders into `$HOME`.
 

@@ -50,8 +50,6 @@ cd dotfiles/arch
 ./init.sh   # as your normal user, not root
 ```
 
-Cloned before this folder existed? [Migrate](./docs/migrate.md) instead of pulling.
-
 > [!WARNING]
 > `init.sh` is for a **fresh** install right after `archinstall`: it installs packages, writes sudoers files, replaces configs and reboots. Read [docs/init.md](./docs/init.md) first, including the btrfs follow-up step.
 

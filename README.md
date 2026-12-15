@@ -73,7 +73,7 @@ fedora/    init.sh, apply.py, docs/ and config/
 .github/   CI: shellcheck and a Python syntax check
 ```
 
-Files that are the same on both live in [`common/`](./common/README.md). Everything else belongs to one distro, and changing it never affects the other. Cloned before these folders existed? On Arch, [migrate](./arch/docs/migrate.md); on Fedora, run `fedora/apply.py` again.
+Files that are the same on both live in [`common/`](./common/README.md). Everything else belongs to one distro, and changing it never affects the other. On Fedora, a clone made before these folders existed needs `fedora/apply.py` run again.
 
 ## License
 
