@@ -70,7 +70,7 @@ Full lists: [Arch](./arch/docs/keybindings.md), [Fedora](./fedora/docs/keybindin
 common/    configs shared by both, linked from each distro
 arch/      init.sh, docs/ and one folder per tool
 fedora/    init.sh, apply.py, docs/ and config/
-.github/   CI: shellcheck and a Python syntax check
+.github/   CI: shellcheck, a Python syntax check and a broken-link check
 ```
 
 Files that are the same on both live in [`common/`](./common/README.md). Everything else belongs to one distro, and changing it never affects the other. On Fedora, a clone made before these folders existed needs `fedora/apply.py` run again.

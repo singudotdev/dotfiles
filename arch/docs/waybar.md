@@ -1,4 +1,4 @@
-[← Docs](./README.md) · [README](../README.md)
+[← Docs](./README.md) · [Arch](../README.md)
 
 # Waybar
 
@@ -24,7 +24,7 @@ The top bar: [`waybar/config.jsonc`](../waybar/config.jsonc) for modules, [`wayb
 | [`custom/network`](./network-status.md) | WiFi/ethernet state, IP and VPN tooltip | `nm-connection-editor` / `nmtui` popup / toggle WiFi |
 | `custom/notification` | swaync's count and do-not-disturb | notification panel / toggle DND |
 
-The `btm` and `nmtui` popups are floating Alacritty windows, sized 100×30 cells and matched by `app-id` window rules in [`niri/config.kdl`](../niri/config.kdl).
+The `btm` and `nmtui` popups are floating Alacritty windows (`--class dev.singu.btm-float` and `dev.singu.nmtui-float`), sized 100×30 cells per launch with `-o window.dimensions.columns=100 -o window.dimensions.lines=30`, and matched by `app-id` window rules in [`niri/config.kdl`](../niri/config.kdl).
 
 ## Tray applets
 

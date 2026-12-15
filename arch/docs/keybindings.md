@@ -1,4 +1,4 @@
-[← Docs](./README.md) · [README](../README.md)
+[← Docs](./README.md) · [Arch](../README.md)
 
 # Keybindings
 
@@ -28,7 +28,7 @@ The binds live in [`niri/local/binds.kdl`](../niri/local/binds.kdl), with Alt-Ta
 | `Mod+Shift+E` | Quit niri |
 | `Mod+D`, `Mod+Tab` | Overview |
 | `Alt+Tab` / `Alt+Shift+Tab` | Next / previous window on this output |
-| `Alt+`` ` `` / `Alt+Shift+`` ` `` | Next / previous window of the same app |
+| `` Alt+` `` / `` Alt+Shift+` `` | Next / previous window of the same app |
 | `Mod+Escape` | Toggle the keyboard-shortcuts inhibitor |
 | `Mod+Shift+P` | Turn monitors off |
 

@@ -1,4 +1,4 @@
-[← Docs](./README.md) · [README](../README.md)
+[← Docs](./README.md) · [Arch](../README.md)
 
 # `scripts/btrfs-optimize.sh`
 
@@ -49,6 +49,4 @@ btrfs-optimize
 
 - `compress=zstd:1` trades negligible CPU for less I/O — a net win on NVMe, and free disk space.
 
-- Continuous timeline snapshots aren't useful here; the moments worth protecting are upgrades, which `supgrade` already snapshots explicitly.
-
-- A capped, boot-visible snapshot history (steps 6 and 8 together) means a bad upgrade is recoverable straight from the boot menu, without needing a live USB — while still bounded so it doesn't clutter that menu or eat disk space indefinitely.
+- A capped, boot-visible history of snapshots taken around upgrades (steps 6 and 8 together) means a bad upgrade is recoverable straight from the boot menu, without needing a live USB — while still bounded so it doesn't clutter that menu or eat disk space indefinitely.

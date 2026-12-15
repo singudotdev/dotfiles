@@ -1,4 +1,4 @@
-[← Docs](./README.md) · [README](../README.md)
+[← Docs](./README.md) · [Fedora](../README.md)
 
 # Login screen: Dracula SDDM theme on Plasma 6.8
 

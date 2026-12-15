@@ -1,4 +1,4 @@
-[← README](../README.md)
+[← Arch](../README.md)
 
 # Docs
 

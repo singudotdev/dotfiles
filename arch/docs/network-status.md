@@ -1,4 +1,4 @@
-[← Docs](./README.md) · [README](../README.md)
+[← Docs](./README.md) · [Arch](../README.md)
 
 # `scripts/network-status.sh`
 

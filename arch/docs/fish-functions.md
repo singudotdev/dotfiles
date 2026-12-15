@@ -1,8 +1,8 @@
-[← Docs](./README.md) · [README](../README.md)
+[← Docs](./README.md) · [Arch](../README.md)
 
 # Fish functions
 
-Custom functions in [`fish/functions/`](../fish/functions), available in any shell once [`init.sh`](./init.md) links the fish config.
+Custom functions in [`fish/functions/`](../fish/functions), available in any shell once [`init.sh`](./init.md) links the fish config. `cat`, `lcat` and `ll` are shared with Fedora and live in [`common/`](../../common/README.md).
 
 | Command | Description |
 | --- | --- |

@@ -1,4 +1,4 @@
-[← Docs](./README.md) · [README](../README.md)
+[← Docs](./README.md) · [Arch](../README.md)
 
 # `init.sh`
 
@@ -54,7 +54,7 @@ cd dotfiles/arch
 
 13. **Set git identity** — configures `user.name` and `user.email` globally from `GIT_NAME`/`GIT_EMAIL`.
 
-14. **Install Claude Code** — `curl -fsSL https://claude.ai/install.sh \| sh`. Zed uses it as its AI agent (`claude-acp` in [`zed/settings.json`](../zed/settings.json)).
+14. **Install Claude Code** — `curl -fsSL https://claude.ai/install.sh | sh`. Zed uses it as its AI agent (`claude-acp` in [`zed/settings.json`](../zed/settings.json)).
 
 15. **Set GTK dark theme** — `gsettings set org.gnome.desktop.interface color-scheme prefer-dark`.
 

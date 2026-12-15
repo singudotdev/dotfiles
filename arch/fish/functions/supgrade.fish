@@ -1,11 +1,9 @@
 function supgrade --description 'Upgrade pacman packages, Flatpak apps, and AUR packages, then clean up'
-    # Authenticate once up front. sudoers timestamp_timeout is 5min, so a long
-    # run (pacman + flatpak + AUR build + cleanup) can outlast it and
-    # re-prompt for a password right at the tail end. `sudo -v` refreshed
-    # right before each phase closes that gap — a single long-running sudo'd
-    # command (like pacman -Syyu itself) never needs to re-authenticate
-    # mid-run regardless of duration, so refreshing at the boundaries between
-    # phases is enough; no background process needed.
+    # sudoers' timestamp_timeout is 5 minutes, so a long run (pacman, Flatpak,
+    # an AUR build, cleanup) can outlast it and prompt again at the very end.
+    # Refreshing it with `sudo -v` before each phase is enough: a single
+    # long-running sudo'd command (like pacman -Syyu) never re-prompts
+    # mid-run, so no background keep-alive is needed.
     sudo -v
 
     set -l has_root_snapper (test -f /etc/snapper/configs/root; and echo yes)

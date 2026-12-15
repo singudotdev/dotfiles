@@ -1,4 +1,4 @@
-[← Docs](./README.md) · [README](../README.md)
+[← Docs](./README.md) · [Arch](../README.md)
 
 # `scripts/cpu-status.sh`
 
@@ -18,6 +18,4 @@ The sensor is looked up by driver name rather than by `hwmonN` index, since indi
 
 ## Clicking the module
 
-`on-click` opens [`bottom`](../bottom) (`btm`) in a floating Alacritty window (`--class dev.singu.btm-float`, matched by a window rule in [`niri/config.kdl`](../niri/config.kdl)), expanded straight to the CPU widget (`--default_widget_type cpu --expanded`). The `memory` and `custom/gpu` modules open the same popup on the `mem` widget instead — `btm` has no separate GPU widget; GPU stats live inside `mem`.
-
-The popup is 100×30 **cells**, set per launch with `-o window.dimensions.columns=100 -o window.dimensions.lines=30`.
+`on-click` opens [`bottom`](../bottom) (`btm`) in the floating popup described in [Waybar](./waybar.md#modules), expanded straight to the CPU widget (`--default_widget_type cpu --expanded`). The `memory` and `custom/gpu` modules open the same popup on the `mem` widget instead — `btm` has no separate GPU widget; GPU stats live inside `mem`.

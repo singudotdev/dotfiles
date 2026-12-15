@@ -51,7 +51,7 @@ cd dotfiles/arch
 ```
 
 > [!WARNING]
-> `init.sh` is for a **fresh** install right after `archinstall`: it installs packages, writes sudoers files, replaces configs and reboots. Read [docs/init.md](./docs/init.md) first, including the btrfs follow-up step.
+> `init.sh` is for a **fresh** install right after `archinstall`: it changes the whole system and reboots. Read [docs/init.md](./docs/init.md) first.
 
 ## Docs
 

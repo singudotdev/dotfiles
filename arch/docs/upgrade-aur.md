@@ -1,4 +1,4 @@
-[← Docs](./README.md) · [README](../README.md)
+[← Docs](./README.md) · [Arch](../README.md)
 
 # `scripts/upgrade-aur.sh`
 
@@ -20,7 +20,7 @@ For each package:
 
 1. **Checks versions** — compares the installed version (`pacman -Q`) against the latest version on the AUR (via the AUR RPC API). Skips to the next package if they already match, or if the package isn't installed.
 
-2. **Rebuilds if newer** — if an update is available, clones the AUR package fresh, shows the `PKGBUILD` for review, then builds and installs it with `makepkg -si` (prompting for your sudo password as usual).
+2. **Rebuilds if newer** — if an update is available, clones the AUR package fresh and shows the `PKGBUILD` with `bat`. After you confirm (`y/N`), it builds and installs it with `makepkg -si` (prompting for your sudo password as usual).
 
 ## Why it isn't automated
 

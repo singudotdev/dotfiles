@@ -1,4 +1,4 @@
-[← Docs](./README.md) · [README](../README.md)
+[← Fedora](../README.md)
 
 # Docs
 
